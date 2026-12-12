@@ -1,17 +1,16 @@
 // Zero-weight defaults: any class the site passes wins. The logotype's name sits on the text's baseline (the brand
 // draws its letters on a 32 grid with the baseline at 24, a quarter of the height above the bottom), so the name reads
-// as part of the line and the icon is centered on it.
-:where(.credit) {
-  white-space: nowrap;
-}
-
+// as part of the line and the icon is centered on it. The link carries the line placement and the drawing is a block
+// inside it, so a site's reset (`svg { display: block }`, which outranks zero-weight rules) changes nothing. The words
+// wrap like any text; the logotype moves as one piece.
 :where(.link) {
+  display: inline-block;
+  vertical-align: calc(var(--sharadox-credit-logotype-height, 1.5em) * -0.25);
   color: inherit;
 }
 
 :where(.logotype) {
-  display: inline-block;
+  display: block;
   width: auto;
   height: var(--sharadox-credit-logotype-height, 1.5em);
-  vertical-align: calc(var(--sharadox-credit-logotype-height, 1.5em) * -0.25);
 }
