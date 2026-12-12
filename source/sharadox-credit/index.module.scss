@@ -1,0 +1,17 @@
+// Zero-weight defaults: any class the site passes wins. The logotype's name sits on the text's baseline (the brand
+// draws its letters on a 32 grid with the baseline at 24, a quarter of the height above the bottom), so the name reads
+// as part of the line and the icon is centered on it.
+:where(.credit) {
+  white-space: nowrap;
+}
+
+:where(.link) {
+  color: inherit;
+}
+
+:where(.logotype) {
+  display: inline-block;
+  width: auto;
+  height: var(--sharadox-credit-logotype-height, 1.5em);
+  vertical-align: calc(var(--sharadox-credit-logotype-height, 1.5em) * -0.25);
+}
