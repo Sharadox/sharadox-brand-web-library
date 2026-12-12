@@ -23,7 +23,9 @@
   "files": [
     "distribution",
     "LICENSE.md",
-    "source/license"
+    "source/license",
+    "llms.txt",
+    "CHANGELOG.md"
   ],
   "sideEffects": [
     "**/*.css"
@@ -53,7 +55,8 @@
     "test:benchmark": "vitest bench --run --passWithNoTests",
     "documentation": "typedoc",
     "verify": "turbo run format:check lint type-check test:unit test:benchmark build",
-    "prepare": "turborepo-configuration library && (husky || true)"
+    "prepare": "turborepo-configuration library && (husky || true)",
+    "brand-drawings": "node --conditions=sharadox-source source/brand-drawing/entry/index.ts && prettier --write source/brand-drawing/index.ts"
   },
   "lint-staged": {
     "*.{ts,tsx,js,mjs,cjs}": [
