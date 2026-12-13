@@ -3,11 +3,11 @@ import type { SharadoxProduct } from "@sharadox/sharadox-brand-web-library/shara
 import type { Drawing } from "@sharadox/sharadox-brand-web-library/drawing-read/type";
 
 /*
- * Generated from the sharadox-brand repository by `pnpm brand-drawings`; never edit it by hand. A test checks it
- * against the brand's files wherever the workspace has them.
+ * Generated from this library's generated brand files by `pnpm brand-drawings`; never edit it by hand. A test
+ * checks it against them.
  */
 
-/** Where in the sharadox-brand repository each drawing comes from. */
+/** Where in this library each drawing comes from. */
 export const BRAND_DRAWING_SOURCE = {
   logotype: "source/logotype/left-to-right/left-to-right/sans-serif/emphasis/emphasis/rounded/black/brand/index.svg",
   icon: "source/icon/rounded/inherit/brand/index.svg",
@@ -218,7 +218,7 @@ export const SHARADOX_PRODUCT_NAME: Record<SharadoxProduct, Drawing> = {
   },
 };
 
-/** Where in the sharadox-brand repository each color style's colors are read. */
+/** Where in this library each color style's colors are read. */
 export const BRAND_COLOR_SOURCE = {
   black: {
     brand: "source/logotype/left-to-right/left-to-right/sans-serif/emphasis/emphasis/rounded/black/brand/index.svg",

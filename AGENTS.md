@@ -6,19 +6,28 @@ another file name gets a local, uncommitted file pointing here (for Claude Code,
 
 ## What it is for
 
-The Sharadox brand on websites: the logotype, the icon and the credit line every site Sharadox makes carries
-("Website by" + the logotype, linking to sharadox.com), as React components always in the Sharadox brand color of the
-place's color style (`light-dark()` from the CSS `color-scheme`; see the README). The shapes
-come from the [sharadox-brand](https://github.com/Sharadox/sharadox-brand) repository (`../sharadox-brand` in the
-workspace), whose generated files are its source of truth.
+The Sharadox brand, whole: its hand-drawn inputs and configuration (`source/generator/input/`), every asset generated
+from them by brand-generator-web-library (`source/<item>/…`: SVG, PNG, favicon, PDF, text and a React component per
+SVG), and the logotype, the icon and the credit line every site Sharadox makes carries ("Website by" + the logotype,
+linking to sharadox.com), as React components always in the Sharadox brand color of the place's color style
+(`light-dark()` from the CSS `color-scheme`; see the README). It replaces the `sharadox-brand` repository (archived
+by the owner): its generated files were proven byte-identical, and `source/generator/checksum.txt` started as their
+exact SHA-256 list.
 
 ## Layout
 
 - `source/`: the code, one thing per folder named after it (`index.ts(x)`, with `type.ts`, `index.module.scss`,
   `unit-test.ts(x)` beside it); imports use the package name (`@sharadox/sharadox-brand-web-library/…`), never `@/`
   - `sharadox-logotype/`, `sharadox-icon/`, `sharadox-credit/`: the components
-  - `brand-drawing/`: the drawings, **generated** by `brand-drawing/entry` (`pnpm brand-drawings`); never edit it by
-    hand
+  - `generator/input/`: the hand-drawn inputs (never changed but by the owner's drawing) and `index.json`, the brand's
+    whole configuration (brand-generator-web-library's AGENTS.md documents every key); `generator/checksum.txt`: the
+    SHA-256 of every generated file
+  - **generated** (never edit by hand; `pnpm brand-generate`): `icon/`, `logotype/`, `background/`, `name/`,
+    `design/`, `description/`, `email/`, `website/`, `text/separator/`, and the character folders (`a/`, `at-sign/`,
+    `full-stop/`…), each folder with its files and `index.tsx`
+  - `brand-asset-check/`: the test that every generated file matches the checksum list and every component draws its SVG
+  - `brand-drawing/`: the drawings, **generated** by `brand-drawing/entry` (`pnpm brand-drawings`) from the generated
+    files; never edit it by hand
   - `drawing-read/` (reads a brand SVG), `drawing-svg/` (writes one), `drawing-graphic/` (inline SVG),
     `brand-folder-find/` (finds the brand checkout)
 - `source/license/`: the license texts, `portuguese.md` (binding) and `english.md` (translation)
@@ -34,10 +43,13 @@ workspace), whose generated files are its source of truth.
 - **Test:** `pnpm test:unit` (Vitest, 100% coverage).
 - **Build:** `pnpm build`.
 - **Lint:** `pnpm lint`, `pnpm type-check`, `pnpm format:check` (`pnpm format` fixes it).
-- **Drawings:** `pnpm brand-drawings` writes `source/brand-drawing/index.ts` again from the `sharadox-brand` checkout
-  beside this one (the workspace's, also from a worktree). Run it after the brand's logotype or icon changes; the test
-  `brand-drawing/unit-test.ts` fails while they disagree (it is skipped where there is no brand checkout, as in
-  continuous integration, so run the tests in the workspace before shipping).
+- **Generate:** `pnpm brand-generate` (Inkscape, ImageMagick and the Geist fonts in `/usr/share/fonts/OTF`; the server
+  has them) rewrites every generated folder, the components, the checksum list and the drawings; `pnpm brand-generate
+--no-image` skips the PNGs while iterating. Commit only after a full run. The skill `brand-library` in
+  `sharadox-tool/agent/skill/` is the step-by-step. Continuous integration never regenerates: it checks the committed
+  files against the checksum list.
+- **Drawings:** `pnpm brand-drawings` writes `source/brand-drawing/index.ts` again from the generated files (part of
+  `brand-generate`); the test `brand-drawing/unit-test.ts` fails while they disagree.
 - **Every quick check at once:** `pnpm verify` (Turborepo, cached). The tool's `ship` runs it before anything is
   pushed.
 
@@ -54,8 +66,8 @@ Read the [workspace guide](https://github.com/Sharadox/sharadox-tool/blob/index/
 - **Worktrees and the branch flow:** work in `~/source/.worktree/sharadox-brand-web-library/<feature>.development`
   (`sharadox worktree-create sharadox-brand-web-library <feature>`), then `ship`, `check`, `merge` into
   `development`. Never push to `index` or `development`; `index` only when the owner asks.
-- **The brand is the source:** never draw or change a shape here; change the brand (its inputs or the generator, in
-  their repositories), then run `pnpm brand-drawings`. The logo is always in the brand color (owner's rule,
+- **The inputs are the source:** never edit a generated file; change the inputs (the owner's drawings), the
+  configuration, or the generator (brand-generator-web-library), then `pnpm brand-generate`. The logo is always in the brand color (owner's rule,
   2026-12-13): `brandColor()` from the brand's own `black`/`white` color styles, chosen by the CSS `color-scheme` where
   it is drawn; never a site's accent. `colorStyle` (`black`, `white`, `current`) only where the owner approved it.
 - **Names:** American English, no abbreviations, kebab case; "styles", never "themes"; one thing per folder.
@@ -82,5 +94,5 @@ workspace root that follows the workspace guide, and:
    `merge`);
 4. reports back: what changed, the pull requests and their checks, and anything left for the owner.
 
-It changes only this repository: work another repository needs (the brand's shapes, the sites using the components)
+It changes only this repository: work another repository needs (the generator, the sites using the assets)
 goes back to the orchestrator.
