@@ -7,7 +7,8 @@ another file name gets a local, uncommitted file pointing here (for Claude Code,
 ## What it is for
 
 The Sharadox brand on websites: the logotype, the icon and the credit line every site Sharadox makes carries
-("Website by" + the logotype, linking to sharadox.com), as React components filled in the current color. The shapes
+("Website by" + the logotype, linking to sharadox.com), as React components always in the Sharadox brand color of the
+place's color style (`light-dark()` from the CSS `color-scheme`; see the README). The shapes
 come from the [sharadox-brand](https://github.com/Sharadox/sharadox-brand) repository (`../sharadox-brand` in the
 workspace), whose generated files are its source of truth.
 
@@ -54,8 +55,9 @@ Read the [workspace guide](https://github.com/Sharadox/sharadox-tool/blob/index/
   (`sharadox worktree-create sharadox-brand-web-library <feature>`), then `ship`, `check`, `merge` into
   `development`. Never push to `index` or `development`; `index` only when the owner asks.
 - **The brand is the source:** never draw or change a shape here; change the brand (its inputs or the generator, in
-  their repositories), then run `pnpm brand-drawings`. One color: every shape is filled in `currentColor` (or the color
-  a caller passes to `drawingSvg`), never a color of its own.
+  their repositories), then run `pnpm brand-drawings`. The logo is always in the brand color (owner's rule,
+  2026-12-13): `brandColor()` from the brand's own `black`/`white` color styles, chosen by the CSS `color-scheme` where
+  it is drawn; never a site's accent. `colorStyle` (`black`, `white`, `current`) only where the owner approved it.
 - **Names:** American English, no abbreviations, kebab case; "styles", never "themes"; one thing per folder.
 - Component defaults sit in `:where()` so a passed `className` wins; never import global CSS. Links leaving a site go
   through web-library's `newTab()`.

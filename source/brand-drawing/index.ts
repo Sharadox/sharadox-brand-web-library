@@ -1,3 +1,4 @@
+import type { SharadoxColors } from "@sharadox/sharadox-brand-web-library/brand-color/type";
 import type { Drawing } from "@sharadox/sharadox-brand-web-library/drawing-read/type";
 
 /*
@@ -96,4 +97,34 @@ export const SHARADOX_ICON: Drawing = {
       evenOdd: true,
     },
   ],
+};
+
+/** Where in the sharadox-brand repository each color style's colors are read. */
+export const BRAND_COLOR_SOURCE = {
+  black: {
+    brand: "source/logotype/left-to-right/left-to-right/sans-serif/emphasis/emphasis/rounded/black/brand/index.svg",
+    middleground: "source/description/english/left-to-right/sans-serif/text/uppercase/black/middleground/index.svg",
+  },
+  white: {
+    brand: "source/logotype/left-to-right/left-to-right/sans-serif/emphasis/emphasis/rounded/white/brand/index.svg",
+    middleground: "source/description/english/left-to-right/sans-serif/text/uppercase/white/middleground/index.svg",
+  },
+};
+
+/**
+ * The brand's colors on web pages, per color style: `black` (a black background: the logo white) and `white` (a white
+ * background: the logo black); `brand` is the logo's color, `middleground` the quieter one beside it.
+ *
+ * @example
+ * SHARADOX_COLOR.black.brand; // "#ffffff"
+ */
+export const SHARADOX_COLOR: Record<"black" | "white", SharadoxColors> = {
+  black: {
+    brand: "#ffffff",
+    middleground: "#a1a1a1",
+  },
+  white: {
+    brand: "#000000",
+    middleground: "#5e5e5e",
+  },
 };

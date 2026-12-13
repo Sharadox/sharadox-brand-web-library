@@ -1,14 +1,22 @@
+import type { CSSProperties } from "react";
+import { classNames } from "@sharadox/web-library/class-name";
 import type { DrawingGraphicProperties } from "@sharadox/sharadox-brand-web-library/drawing-graphic/type";
+import styles from "./index.module.scss";
 
 /**
- * A drawing as inline SVG, one em high (its width in proportion) and filled in the current color, so it follows the
- * text's size and the page's color styles (light, dark or any other). Its size attributes give way to any CSS
- * (`className`). Named by `label`, or hidden from assistive technology when the label is empty.
+ * A drawing as inline SVG, one em high (its width in proportion), filled in `color` (any CSS color, through the
+ * custom property `--sharadox-brand-color` and a zero-weight rule, so a `className` still wins). Its size attributes
+ * give way to any CSS. Named by `label`, or hidden from assistive technology when the label is empty.
  *
  * @example
- * <DrawingGraphic drawing={SHARADOX_ICON} label="Sharadox" />
+ * <DrawingGraphic drawing={SHARADOX_ICON} label="Sharadox" color={brandColor()} />
  */
-export function DrawingGraphic({ drawing: { width, height, paths }, label, className }: DrawingGraphicProperties) {
+export function DrawingGraphic({
+  drawing: { width, height, paths },
+  label,
+  color,
+  className,
+}: DrawingGraphicProperties) {
   const named = label ? { role: "img", "aria-label": label } : { "aria-hidden": true };
   return (
     <svg
@@ -18,7 +26,8 @@ export function DrawingGraphic({ drawing: { width, height, paths }, label, class
       height="1em"
       fill="currentColor"
       focusable="false"
-      className={className}
+      className={classNames(styles.drawing, className)}
+      style={{ "--sharadox-brand-color": color } as CSSProperties}
       {...named}
     >
       {paths.map(({ d, x, y, evenOdd }, index) => (

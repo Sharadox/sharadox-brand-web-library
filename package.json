@@ -1,6 +1,6 @@
 {
   "name": "@sharadox/sharadox-brand-web-library",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "The Sharadox logotype, icon and website credit as React components that follow the page's color style.",
   "private": false,
   "license": "SEE LICENSE IN LICENSE.md",
