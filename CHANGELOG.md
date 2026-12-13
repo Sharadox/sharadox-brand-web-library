@@ -6,6 +6,12 @@ What changed in each version of `@sharadox/sharadox-brand-web-library`, newest f
 
 The logo is always in the Sharadox brand color of the place's color style: black where the CSS color-scheme is light, white where it is dark (light-dark()), never the text's or the link's color. colorStyle (black, white, current) for places the owner approves; brandColor() and SHARADOX_COLOR give the brand's brand and middleground colors.
 
+Sharadox products: `SharadoxProductName` (the product's name as the brand draws it, `design` = "Design", from
+sharadox-brand's `source/design/name/…`) and `SharadoxProductLockup` ("[icon] Sharadox / Design": the icon, the name,
+icon-web-library's `slash` in the middleground and the product's name, one em high on one baseline;
+`--sharadox-product-lockup-name-display: none` leaves "[icon] / Design" on phones). `SHARADOX_NAME` and
+`SHARADOX_PRODUCT_NAME` are generated with the other drawings.
+
 ## 0.1.0
 
 The first version: `SharadoxLogotype`, `SharadoxIcon` and `SharadoxCredit` (the credit line with the logotype in place
