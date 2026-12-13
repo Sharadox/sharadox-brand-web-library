@@ -1,0 +1,20 @@
+import type { SVGProps } from "react";
+
+/**
+ * `source/c/left-to-right/sans-serif/interactive/lowercase/white/foreground/index.svg` as inline SVG. Named `label` for assistive technology (hidden from it
+ * without one); other properties go to the `<svg>` (a `className`, a size).
+ *
+ * @example
+ * <CLeftToRightSansSerifInteractiveLowercaseWhiteForeground label="c" className={styles.image} />
+ */
+export function CLeftToRightSansSerifInteractiveLowercaseWhiteForeground({
+  label,
+  ...properties
+}: SVGProps<SVGSVGElement> & { label?: string }) {
+  const named = label ? { role: "img", "aria-label": label } : { "aria-hidden": true };
+  return (
+    <svg viewBox="0 0 10.78 32" fill="rgb(0 0 0)" stroke="none" strokeWidth="0" {...named} {...properties}>
+      <path d="M 5.544 24.264 C 8.404 24.264 10.406 22.526 10.78 19.842 L 8.338 19.71 C 8.118 21.404 7.04 22.24 5.544 22.24 C 3.564 22.24 2.42 20.722 2.42 18.148 C 2.42 15.574 3.564 14.056 5.544 14.056 C 7.018 14.056 8.096 14.892 8.338 16.41 L 10.78 16.278 C 10.384 13.572 8.382 12.032 5.544 12.032 C 2.178 12.032 0 14.452 0 18.148 C 0 21.844 2.178 24.264 5.544 24.264 Z" />
+    </svg>
+  );
+}

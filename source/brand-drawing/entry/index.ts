@@ -1,12 +1,10 @@
 /**
- * Writes `source/brand-drawing/index.ts` from the sharadox-brand checkout beside this one (in the workspace):
- * `pnpm brand-drawings`, after any change to the brand's logotype or icon. A test fails while the committed drawings
- * and the brand's files disagree.
+ * Writes `source/brand-drawing/index.ts` from this library's own generated files: `pnpm brand-drawings`, after
+ * `pnpm brand-generate` changed the logotype, icon, names or colors. A test fails while they disagree.
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { findBrandFolder } from "@sharadox/sharadox-brand-web-library/brand-folder-find";
 import { readColor } from "@sharadox/sharadox-brand-web-library/color-read";
 import { readDrawing } from "@sharadox/sharadox-brand-web-library/drawing-read";
 
@@ -28,8 +26,7 @@ const COLOR_SOURCE = Object.fromEntries(
   ]),
 ) as Record<"black" | "white", Record<"brand" | "middleground", string>>;
 
-const brand = findBrandFolder(fileURLToPath(new URL("../../../", import.meta.url)));
-if (!brand) throw new Error("no sharadox-brand checkout beside this repository");
+const brand = fileURLToPath(new URL("../../../", import.meta.url));
 const drawing = (path: string) => JSON.stringify(readDrawing(readFileSync(join(brand, path), "utf8")), null, 2);
 const colors = JSON.stringify(
   Object.fromEntries(
@@ -54,11 +51,11 @@ import type { SharadoxProduct } from "@sharadox/sharadox-brand-web-library/shara
 import type { Drawing } from "@sharadox/sharadox-brand-web-library/drawing-read/type";
 
 /*
- * Generated from the sharadox-brand repository by \`pnpm brand-drawings\`; never edit it by hand. A test checks it
- * against the brand's files wherever the workspace has them.
+ * Generated from this library's generated brand files by \`pnpm brand-drawings\`; never edit it by hand. A test
+ * checks it against them.
  */
 
-/** Where in the sharadox-brand repository each drawing comes from. */
+/** Where in this library each drawing comes from. */
 export const BRAND_DRAWING_SOURCE = ${JSON.stringify(SOURCE, null, 2)};
 
 /**
@@ -98,7 +95,7 @@ export const SHARADOX_PRODUCT_NAME: Record<SharadoxProduct, Drawing> = {
   design: ${drawing(SOURCE.product.design)},
 };
 
-/** Where in the sharadox-brand repository each color style's colors are read. */
+/** Where in this library each color style's colors are read. */
 export const BRAND_COLOR_SOURCE = ${JSON.stringify(COLOR_SOURCE, null, 2)};
 
 /**

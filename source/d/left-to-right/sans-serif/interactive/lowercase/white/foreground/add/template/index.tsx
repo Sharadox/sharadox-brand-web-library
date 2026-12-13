@@ -1,0 +1,33 @@
+import type { SVGProps } from "react";
+
+/**
+ * `source/d/left-to-right/sans-serif/interactive/lowercase/white/foreground/add/template/index.svg` as inline SVG. Named `label` for assistive technology (hidden from it
+ * without one); other properties go to the `<svg>` (a `className`, a size).
+ *
+ * @example
+ * <DLeftToRightSansSerifInteractiveLowercaseWhiteForegroundAddTemplate label="d" className={styles.image} />
+ */
+export function DLeftToRightSansSerifInteractiveLowercaseWhiteForegroundAddTemplate({
+  label,
+  ...properties
+}: SVGProps<SVGSVGElement> & { label?: string }) {
+  const named = label ? { role: "img", "aria-label": label } : { "aria-hidden": true };
+  return (
+    <svg viewBox="0 0 10.802 32" {...named} {...properties}>
+      <path
+        d="M 4.884 24.264 C 6.512 24.264 7.898 23.516 8.558 22.24 L 8.624 24 L 10.802 24 L 10.802 8.38 L 8.47 8.38 L 8.47 13.946 C 7.832 12.736 6.49 12.032 4.884 12.032 C 1.892 12.032 0 14.408 0 18.148 C 0 21.91 1.87 24.264 4.884 24.264 Z M 5.5 22.24 C 3.63 22.24 2.42 20.656 2.42 18.148 C 2.42 15.596 3.63 14.056 5.5 14.056 C 7.414 14.056 8.47 15.552 8.47 18.148 C 8.47 20.722 7.414 22.24 5.5 22.24 Z"
+        fill="rgb(0 0 0)"
+        stroke="none"
+        strokeWidth="0"
+      />
+      <g fill="none" stroke="rgb(0 255 255)" strokeWidth="0.05">
+        <g>
+          <line x1="0" y1="24" x2="10.802" y2="24" />
+          <line x1="0" y1="16" x2="10.802" y2="16" />
+          <line x1="0" y1="8" x2="10.802" y2="8" />
+        </g>
+        <rect x="0" y="0" width="10.802" height="32" rx="0" ry="0" />
+      </g>
+    </svg>
+  );
+}

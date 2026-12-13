@@ -1,0 +1,25 @@
+import type { SVGProps } from "react";
+
+/**
+ * `source/icon/square/inherit/brand/index.svg` as inline SVG. Named `label` for assistive technology (hidden from it
+ * without one); other properties go to the `<svg>` (a `className`, a size).
+ *
+ * @example
+ * <IconSquareInheritBrand label="icon" className={styles.image} />
+ */
+export function IconSquareInheritBrand({ label, ...properties }: SVGProps<SVGSVGElement> & { label?: string }) {
+  const named = label ? { role: "img", "aria-label": label } : { "aria-hidden": true };
+  return (
+    <svg
+      viewBox="0 0 32 32"
+      fillRule="evenodd"
+      stroke="none"
+      strokeWidth="0"
+      style={{ fill: "light-dark(rgb(0 0 0), rgb(255 255 255))" }}
+      {...named}
+      {...properties}
+    >
+      <path d="M 0 0 L 32 0 L 32 2.828125 L 17.55078125 14.72265625 L 32 29.171875 L 32 32 L 0 32 L 0 29.171875 L 14.44921875 17.27734375 L 0 2.828125 Z M 6.828125 4 L 25.87890625 4 L 17.27734375 14.44921875 Z M 14.72265625 17.55078125 L 25.171875 28 L 6.12109375 28 Z" />
+    </svg>
+  );
+}

@@ -1,0 +1,32 @@
+import type { SVGProps } from "react";
+
+/**
+ * `source/icon/square/white/brand/add/background/16x9/square/white/background/index.svg` as inline SVG. Named `label` for assistive technology (hidden from it
+ * without one); other properties go to the `<svg>` (a `className`, a size).
+ *
+ * @example
+ * <IconSquareWhiteBrandAddBackground16x9SquareWhiteBackground label="icon" className={styles.image} />
+ */
+export function IconSquareWhiteBrandAddBackground16x9SquareWhiteBackground({
+  label,
+  ...properties
+}: SVGProps<SVGSVGElement> & { label?: string }) {
+  const named = label ? { role: "img", "aria-label": label } : { "aria-hidden": true };
+  return (
+    <svg
+      viewBox="0 0 1920 1080"
+      fill="rgb(0 0 0)"
+      fillRule="evenodd"
+      stroke="none"
+      strokeWidth="0"
+      {...named}
+      {...properties}
+    >
+      <rect x="0" y="0" width="1920" height="1080" rx="0" ry="0" fill="rgb(255 255 255)" />
+      <path
+        d="M 0 0 L 32 0 L 32 2.828125 L 17.55078125 14.72265625 L 32 29.171875 L 32 32 L 0 32 L 0 29.171875 L 14.44921875 17.27734375 L 0 2.828125 Z M 6.828125 4 L 25.87890625 4 L 17.27734375 14.44921875 Z M 14.72265625 17.55078125 L 25.171875 28 L 6.12109375 28 Z"
+        transform="translate(690 270) scale(16.875)"
+      />
+    </svg>
+  );
+}
