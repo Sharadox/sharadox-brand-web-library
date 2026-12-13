@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-brand-web-library`, newest first.
 
+## 0.2.0
+
+The logo is always in the Sharadox brand color of the place's color style: black where the CSS color-scheme is light, white where it is dark (light-dark()), never the text's or the link's color. colorStyle (black, white, current) for places the owner approves; brandColor() and SHARADOX_COLOR give the brand's brand and middleground colors.
+
 ## 0.1.0
 
 The first version: `SharadoxLogotype`, `SharadoxIcon` and `SharadoxCredit` (the credit line with the logotype in place
