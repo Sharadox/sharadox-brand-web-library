@@ -9,6 +9,8 @@ import {
   SHARADOX_COLOR,
   SHARADOX_ICON,
   SHARADOX_LOGOTYPE,
+  SHARADOX_NAME,
+  SHARADOX_PRODUCT_NAME,
 } from "@sharadox/sharadox-brand-web-library/brand-drawing";
 import { readColor } from "@sharadox/sharadox-brand-web-library/color-read";
 import { findBrandFolder } from "@sharadox/sharadox-brand-web-library/brand-folder-find";
@@ -23,6 +25,8 @@ test.skipIf(!brand)(
     const read = (path: string) => readDrawing(readFileSync(join(brand!, path), "utf8"));
     expect(SHARADOX_LOGOTYPE).toEqual(read(BRAND_DRAWING_SOURCE.logotype));
     expect(SHARADOX_ICON).toEqual(read(BRAND_DRAWING_SOURCE.icon));
+    expect(SHARADOX_NAME).toEqual(read(BRAND_DRAWING_SOURCE.name));
+    expect(SHARADOX_PRODUCT_NAME.design).toEqual(read(BRAND_DRAWING_SOURCE.product.design));
     const color = (path: string) => readColor(readFileSync(join(brand!, path), "utf8"));
     for (const style of ["black", "white"] as const) {
       expect(SHARADOX_COLOR[style].brand).toBe(color(BRAND_COLOR_SOURCE[style].brand));
@@ -48,6 +52,8 @@ test("the logotype is the rounded left-to-right one, the icon at its start, and 
   expect(BRAND_DRAWING_SOURCE).toEqual({
     logotype: "source/logotype/left-to-right/left-to-right/sans-serif/emphasis/emphasis/rounded/black/brand/index.svg",
     icon: "source/icon/rounded/inherit/brand/index.svg",
+    name: "source/name/left-to-right/sans-serif/emphasis/emphasis/black/brand/index.svg",
+    product: { design: "source/design/name/left-to-right/sans-serif/emphasis/emphasis/black/brand/index.svg" },
   });
   expect(SHARADOX_ICON).toMatchObject({ width: 32, height: 32 });
   expect(SHARADOX_LOGOTYPE.height).toBe(32);
@@ -55,4 +61,14 @@ test("the logotype is the rounded left-to-right one, the icon at its start, and 
   expect(SHARADOX_LOGOTYPE.paths).toContainEqual({ ...SHARADOX_ICON.paths[0], evenOdd: true });
   // The icon and the eight letters of the name.
   expect(SHARADOX_LOGOTYPE.paths).toHaveLength(9);
+});
+
+test("the names are drawn on the logotype's grid: the Sharadox name is the logotype's, 40 after its start", () => {
+  expect(SHARADOX_NAME.height).toBe(32);
+  expect(SHARADOX_PRODUCT_NAME.design.height).toBe(32);
+  // The logotype is the icon (32), a gap of 8, then the name.
+  expect(SHARADOX_LOGOTYPE.width).toBeCloseTo(40 + SHARADOX_NAME.width, 6);
+  expect(SHARADOX_NAME.paths).toHaveLength(8);
+  // "Design": six letters.
+  expect(SHARADOX_PRODUCT_NAME.design.paths).toHaveLength(6);
 });

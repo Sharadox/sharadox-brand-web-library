@@ -11,7 +11,7 @@ generator and checked against them by a test, so they never drift from the brand
 pnpm add @sharadox/sharadox-brand-web-library
 ```
 
-React 19 or later for the components (`drawing-svg`, `brand-drawing` and `brand-color` need nothing). The components
+React 19 or later for the components (`sharadox-product-lockup` also draws `@sharadox/icon-web-library`'s slash) (`drawing-svg`, `brand-drawing` and `brand-color` need nothing). The components
 are one em high, so they take the text's size.
 
 ## The brand color, in every color style
@@ -63,6 +63,18 @@ defaults are zero-weight, `:where()`) or the custom property `--sharadox-credit-
   link with its own `aria-label`). Its size attributes give way to any CSS: `.logo { height: 24px; width: auto }`.
 - **`sharadox-icon`:** `SharadoxIcon({ label?, colorStyle?, className? })`: the icon with rounded corners, one em
   square, in the brand color of its place; named like the logotype.
+- **`sharadox-product-name`:** `SharadoxProductName({ product, label?, colorStyle?, className? })`: a Sharadox
+  product's name (`design`: "Design", for Sharadox Design, a free product) drawn exactly like the Sharadox name in the
+  logotype, one em high on the same grid, so it shares the logotype's baseline at the same height; named after the
+  product ("Sharadox Design"). Type `SharadoxProduct` from `sharadox-product-name/type`; `SHARADOX_PRODUCT_LABEL` the
+  full names.
+- **`sharadox-product-lockup`:** `SharadoxProductLockup({ product, label?, colorStyle?, className? })`: a product's
+  lockup, "[icon] Sharadox / Design": the icon and the Sharadox name as the logotype draws them (gap 8 of 32),
+  icon-web-library's `slash` (with the weight of the type) in the brand's middleground (`#5e5e5e` on light, `#a1a1a1`
+  on dark), then the product's name, 8 of 32 from the slash's ink on each side. Every part is one em high, so they sit on
+  one baseline, centered with the icon; size it with `font-size`. Where the site has no room for the Sharadox name (its
+  phone menu width), `--sharadox-product-lockup-name-display: none` leaves "[icon] / Design". One image named after the
+  product (an empty `label` hides it when a link around it is named).
 - **`sharadox-credit`:** `SharadoxCredit({ children, href?, colorStyle?, className? })`: the credit line above, its
   logotype in the brand color of its place whatever the color of the words and the site's links; `children` are the
   words before the logotype, `href` is https://sharadox.com by default (opened in a new tab through web-library's
@@ -76,7 +88,8 @@ defaults are zero-weight, `:where()`) or the custom property `--sharadox-credit-
   style: `inherit` gives `light-dark(<white style>, <black style>)`, `black` and `white` their hex, `current`
   `currentColor`. Types `SharadoxColorStyle`, `SharadoxPalette` and `SharadoxColors` from `brand-color/type`.
 - **`brand-drawing`:** `SHARADOX_LOGOTYPE` and `SHARADOX_ICON`, the drawings (`Drawing`: `width`, `height` and
-  `paths`, each `{ d, x, y, evenOdd }`), `SHARADOX_COLOR` (each color style's `brand` and `middleground`), and
+  `paths`, each `{ d, x, y, evenOdd }`), `SHARADOX_NAME` (the name alone, as the logotype draws it 40 after its start), `SHARADOX_PRODUCT_NAME` (each product's
+  name), `SHARADOX_COLOR` (each color style's `brand` and `middleground`), and
   `BRAND_DRAWING_SOURCE` and `BRAND_COLOR_SOURCE`, the brand files they come from. Generated; never edit it by hand.
 - **`color-read`:** `readColor(svg)`: the one color of a brand `index.svg` (its root's `rgb()` fill) as hex.
 - **`drawing-read`:** `readDrawing(svg)`: reads a brand `index.svg` (as sharadox-brand-generator writes it) into a
@@ -89,10 +102,12 @@ defaults are zero-weight, `:where()`) or the custom property `--sharadox-credit-
 
 ## The drawings
 
-| Export              | Brand file (in sharadox-brand)                                                                           |
-| ------------------- | -------------------------------------------------------------------------------------------------------- |
-| `SHARADOX_LOGOTYPE` | `source/logotype/left-to-right/left-to-right/sans-serif/emphasis/emphasis/rounded/black/brand/index.svg` |
-| `SHARADOX_ICON`     | `source/icon/rounded/inherit/brand/index.svg`                                                            |
+| Export                         | Brand file (in sharadox-brand)                                                                           |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| `SHARADOX_LOGOTYPE`            | `source/logotype/left-to-right/left-to-right/sans-serif/emphasis/emphasis/rounded/black/brand/index.svg` |
+| `SHARADOX_ICON`                | `source/icon/rounded/inherit/brand/index.svg`                                                            |
+| `SHARADOX_NAME`                | `source/name/left-to-right/sans-serif/emphasis/emphasis/black/brand/index.svg`                           |
+| `SHARADOX_PRODUCT_NAME.design` | `source/design/name/left-to-right/sans-serif/emphasis/emphasis/black/brand/index.svg`                    |
 
 Each drawing is in one color, so only the shapes are copied, and the colors once from the logotype (`brand`) and the
 description (`middleground`) in the `black` and `white` color styles. After the brand changes them, run `pnpm brand-drawings` in a workspace (it reads the `sharadox-brand` checkout beside this one)

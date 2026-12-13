@@ -13,6 +13,8 @@ import { readDrawing } from "@sharadox/sharadox-brand-web-library/drawing-read";
 const SOURCE = {
   logotype: "source/logotype/left-to-right/left-to-right/sans-serif/emphasis/emphasis/rounded/black/brand/index.svg",
   icon: "source/icon/rounded/inherit/brand/index.svg",
+  name: "source/name/left-to-right/sans-serif/emphasis/emphasis/black/brand/index.svg",
+  product: { design: "source/design/name/left-to-right/sans-serif/emphasis/emphasis/black/brand/index.svg" },
 };
 
 /** Where each color style's colors are read: the logotype in `brand`, the description in `middleground`. */
@@ -48,6 +50,7 @@ const colors = JSON.stringify(
 writeFileSync(
   new URL("../index.ts", import.meta.url),
   `import type { SharadoxColors } from "@sharadox/sharadox-brand-web-library/brand-color/type";
+import type { SharadoxProduct } from "@sharadox/sharadox-brand-web-library/sharadox-product-name/type";
 import type { Drawing } from "@sharadox/sharadox-brand-web-library/drawing-read/type";
 
 /*
@@ -74,6 +77,26 @@ export const SHARADOX_LOGOTYPE: Drawing = ${drawing(SOURCE.logotype)};
  * drawingSvg(SHARADOX_ICON, { color: "#FFFFFF", height: 512 });
  */
 export const SHARADOX_ICON: Drawing = ${drawing(SOURCE.icon)};
+
+/**
+ * The name "Sharadox" alone, as the logotype draws it after the icon (the logotype is the icon, a gap of 8, then this),
+ * on the same 32 high grid.
+ *
+ * @example
+ * drawingSvg(SHARADOX_NAME, { color: "#000000", height: 64 });
+ */
+export const SHARADOX_NAME: Drawing = ${drawing(SOURCE.name)};
+
+/**
+ * The names of the Sharadox products, each drawn exactly like the Sharadox name (typeface, weight, height, baseline):
+ * \`design\` is "Design", for Sharadox Design.
+ *
+ * @example
+ * drawingSvg(SHARADOX_PRODUCT_NAME.design, { color: "#ffffff", height: 64 });
+ */
+export const SHARADOX_PRODUCT_NAME: Record<SharadoxProduct, Drawing> = {
+  design: ${drawing(SOURCE.product.design)},
+};
 
 /** Where in the sharadox-brand repository each color style's colors are read. */
 export const BRAND_COLOR_SOURCE = ${JSON.stringify(COLOR_SOURCE, null, 2)};
