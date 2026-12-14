@@ -1,4 +1,4 @@
-import { SHARADOX_PRODUCT_NAME } from "@sharadox/sharadox-brand-web-library/brand-drawing";
+import { SHARADOX_PRODUCT_NAME, SHARADOX_PRODUCT_TEXT } from "@sharadox/sharadox-brand-web-library/brand-drawing";
 import { brandColor } from "@sharadox/sharadox-brand-web-library/brand-color";
 import { DrawingGraphic } from "@sharadox/sharadox-brand-web-library/drawing-graphic";
 import type {
@@ -6,8 +6,10 @@ import type {
   SharadoxProductNameProperties,
 } from "@sharadox/sharadox-brand-web-library/sharadox-product-name/type";
 
-/** Each product's full name, for assistive technology. */
-export const SHARADOX_PRODUCT_LABEL: Record<SharadoxProduct, string> = { design: "Sharadox Design" };
+/** Each product's and main section's full name, for assistive technology: "Sharadox Design", "Sharadox Portfolio". */
+export const SHARADOX_PRODUCT_LABEL = Object.fromEntries(
+  Object.entries(SHARADOX_PRODUCT_TEXT).map(([product, text]) => [product, `Sharadox ${text}`]),
+) as Record<SharadoxProduct, string>;
 
 /**
  * A Sharadox product's name ("Design") as the brand draws it, exactly like the Sharadox name in the logotype: inline

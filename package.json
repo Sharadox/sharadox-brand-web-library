@@ -1,6 +1,6 @@
 {
   "name": "@sharadox/sharadox-brand-web-library",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "The Sharadox brand: every generated asset (icons, logotypes, names, backgrounds, QR codes, print cards) with a React component per SVG, and the logotype, icon and website credit components that follow the page's color style.",
   "private": false,
   "license": "SEE LICENSE IN LICENSE.md",

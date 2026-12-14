@@ -1,7 +1,11 @@
+import type { SHARADOX_PRODUCT_NAME } from "@sharadox/sharadox-brand-web-library/brand-drawing";
 import type { SharadoxColorStyle } from "@sharadox/sharadox-brand-web-library/brand-color/type";
 
-/** The Sharadox products with a name of their own in the brand: `design`, Sharadox Design (a free product). */
-export type SharadoxProduct = "design";
+/**
+ * The Sharadox products and main sections with a name of their own in the brand: `design`, Sharadox Design (a free
+ * product); `portfolio`, sharadox.com's portfolio. One per phrase `<key>/name` in the brand's configuration.
+ */
+export type SharadoxProduct = keyof typeof SHARADOX_PRODUCT_NAME;
 
 /** How `SharadoxProductName` is named and styled. */
 export interface SharadoxProductNameProperties {
