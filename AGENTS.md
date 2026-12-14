@@ -23,9 +23,10 @@ exact SHA-256 list.
     whole configuration (brand-generator-web-library's AGENTS.md documents every key); `generator/checksum.txt`: the
     SHA-256 of every generated file
   - **generated** (never edit by hand; `pnpm brand-generate`): `icon/`, `logotype/`, `background/`, `name/`,
-    `design/`, `description/`, `email/`, `website/`, `text/separator/`, and the character folders (`a/`, `at-sign/`,
+    `design/`, `portfolio/`, `description/`, `email/`, `website/`, `text/separator/`, and the character folders (`a/`, `at-sign/`,
     `full-stop/`…), each folder with its files and `index.tsx`
   - `brand-asset-check/`: the test that every generated file matches the checksum list and every component draws its SVG
+  - `product-find/`: the products and main sections the configuration declares (phrases `<key>/name`)
   - `brand-drawing/`: the drawings, **generated** by `brand-drawing/entry` (`pnpm brand-drawings`) from the generated
     files; never edit it by hand
   - `drawing-read/` (reads a brand SVG), `drawing-svg/` (writes one), `drawing-graphic/` (inline SVG),
@@ -70,6 +71,10 @@ Read the [workspace guide](https://github.com/Sharadox/sharadox-tool/blob/index/
   configuration, or the generator (brand-generator-web-library), then `pnpm brand-generate`. The logo is always in the brand color (owner's rule,
   2026-12-13): `brandColor()` from the brand's own `black`/`white` color styles, chosen by the CSS `color-scheme` where
   it is drawn; never a site's accent. `colorStyle` (`black`, `white`, `current`) only where the owner approved it.
+- **Products and main sections:** each Sharadox product and each main section of a Sharadox site (Portfolio, a Blog
+  later) declares its name once, here: its text in `source/generator/input/<key>/name/index.txt` and a phrase
+  `<key>/name` in `index.json` (the key is the section's first path segment), then `pnpm brand-generate`. Its lockup,
+  label, type and sharadox-web-library's header and share cards follow (README, "A product's or main section's name").
 - **Names:** American English, no abbreviations, kebab case; "styles", never "themes"; one thing per folder.
 - Component defaults sit in `:where()` so a passed `className` wins; never import global CSS. Links leaving a site go
   through web-library's `newTab()`.

@@ -11,9 +11,11 @@ import {
   SHARADOX_LOGOTYPE,
   SHARADOX_NAME,
   SHARADOX_PRODUCT_NAME,
+  SHARADOX_PRODUCT_TEXT,
 } from "@sharadox/sharadox-brand-web-library/brand-drawing";
 import { readColor } from "@sharadox/sharadox-brand-web-library/color-read";
 import { readDrawing } from "@sharadox/sharadox-brand-web-library/drawing-read";
+import { findProducts } from "@sharadox/sharadox-brand-web-library/product-find";
 
 const brand = fileURLToPath(new URL("../../", import.meta.url));
 
@@ -22,7 +24,12 @@ test("the drawings are the brand's generated files as they are now (run pnpm bra
   expect(SHARADOX_LOGOTYPE).toEqual(read(BRAND_DRAWING_SOURCE.logotype));
   expect(SHARADOX_ICON).toEqual(read(BRAND_DRAWING_SOURCE.icon));
   expect(SHARADOX_NAME).toEqual(read(BRAND_DRAWING_SOURCE.name));
-  expect(SHARADOX_PRODUCT_NAME.design).toEqual(read(BRAND_DRAWING_SOURCE.product.design));
+  for (const product of Object.keys(SHARADOX_PRODUCT_NAME) as (keyof typeof SHARADOX_PRODUCT_NAME)[]) {
+    expect(SHARADOX_PRODUCT_NAME[product]).toEqual(read(BRAND_DRAWING_SOURCE.product[product]));
+    expect(SHARADOX_PRODUCT_TEXT[product]).toBe(
+      readFileSync(join(brand, "source", product, "name", "index.txt"), "utf8").trim(),
+    );
+  }
   const color = (path: string) => readColor(readFileSync(join(brand, path), "utf8"));
   for (const style of ["black", "white"] as const) {
     expect(SHARADOX_COLOR[style].brand).toBe(color(BRAND_COLOR_SOURCE[style].brand));
@@ -48,7 +55,10 @@ test("the logotype is the rounded left-to-right one, the icon at its start, and 
     logotype: "source/logotype/left-to-right/left-to-right/sans-serif/emphasis/emphasis/rounded/black/brand/index.svg",
     icon: "source/icon/rounded/inherit/brand/index.svg",
     name: "source/name/left-to-right/sans-serif/emphasis/emphasis/black/brand/index.svg",
-    product: { design: "source/design/name/left-to-right/sans-serif/emphasis/emphasis/black/brand/index.svg" },
+    product: {
+      design: "source/design/name/left-to-right/sans-serif/emphasis/emphasis/black/brand/index.svg",
+      portfolio: "source/portfolio/name/left-to-right/sans-serif/emphasis/emphasis/black/brand/index.svg",
+    },
   });
   expect(SHARADOX_ICON).toMatchObject({ width: 32, height: 32 });
   expect(SHARADOX_LOGOTYPE.height).toBe(32);
@@ -64,6 +74,17 @@ test("the names are drawn on the logotype's grid: the Sharadox name is the logot
   // The logotype is the icon (32), a gap of 8, then the name.
   expect(SHARADOX_LOGOTYPE.width).toBeCloseTo(40 + SHARADOX_NAME.width, 6);
   expect(SHARADOX_NAME.paths).toHaveLength(8);
-  // "Design": six letters.
+  // "Design": six letters; "Portfolio": nine.
   expect(SHARADOX_PRODUCT_NAME.design.paths).toHaveLength(6);
+  expect(SHARADOX_PRODUCT_NAME.portfolio.height).toBe(32);
+  expect(SHARADOX_PRODUCT_NAME.portfolio.paths).toHaveLength(9);
+});
+
+test("every product or main section the configuration declares (a phrase <key>/name) has its drawing and text", () => {
+  const configuration = JSON.parse(readFileSync(join(brand, "source/generator/input/index.json"), "utf8")) as {
+    phrases: { name: string }[];
+  };
+  expect(Object.keys(SHARADOX_PRODUCT_NAME)).toEqual(findProducts(configuration));
+  expect(Object.keys(SHARADOX_PRODUCT_TEXT)).toEqual(findProducts(configuration));
+  expect(SHARADOX_PRODUCT_TEXT).toEqual({ design: "Design", portfolio: "Portfolio" });
 });

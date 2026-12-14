@@ -95,10 +95,11 @@ defaults are zero-weight, `:where()`) or the custom property `--sharadox-credit-
 - **`sharadox-icon`:** `SharadoxIcon({ label?, colorStyle?, className? })`: the icon with rounded corners, one em
   square, in the brand color of its place; named like the logotype.
 - **`sharadox-product-name`:** `SharadoxProductName({ product, label?, colorStyle?, className? })`: a Sharadox
-  product's name (`design`: "Design", for Sharadox Design, a free product) drawn exactly like the Sharadox name in the
+  product's or main section's name (`design`: "Design", for Sharadox Design, a free product; `portfolio`: "Portfolio",
+  for sharadox.com's portfolio) drawn exactly like the Sharadox name in the
   logotype, one em high on the same grid, so it shares the logotype's baseline at the same height; named after the
-  product ("Sharadox Design"). Type `SharadoxProduct` from `sharadox-product-name/type`; `SHARADOX_PRODUCT_LABEL` the
-  full names.
+  product ("Sharadox Design"). Type `SharadoxProduct` from `sharadox-product-name/type` (every key the configuration
+  declares); `SHARADOX_PRODUCT_LABEL` the full names ("Sharadox " and the name's text).
 - **`sharadox-product-lockup`:** `SharadoxProductLockup({ product, label?, colorStyle?, className? })`: a product's
   lockup, "[icon] Sharadox / Design": the icon and the Sharadox name as the logotype draws them (gap 8 of 32),
   icon-web-library's `slash` (with the weight of the type) in the brand's middleground (`#5e5e5e` on light, `#a1a1a1`
@@ -120,7 +121,7 @@ defaults are zero-weight, `:where()`) or the custom property `--sharadox-credit-
   `currentColor`. Types `SharadoxColorStyle`, `SharadoxPalette` and `SharadoxColors` from `brand-color/type`.
 - **`brand-drawing`:** `SHARADOX_LOGOTYPE` and `SHARADOX_ICON`, the drawings (`Drawing`: `width`, `height` and
   `paths`, each `{ d, x, y, evenOdd }`), `SHARADOX_NAME` (the name alone, as the logotype draws it 40 after its start), `SHARADOX_PRODUCT_NAME` (each product's
-  name), `SHARADOX_COLOR` (each color style's `brand` and `middleground`), and
+  or main section's name), `SHARADOX_PRODUCT_TEXT` (its text, "Portfolio"), `SHARADOX_COLOR` (each color style's `brand` and `middleground`), and
   `BRAND_DRAWING_SOURCE` and `BRAND_COLOR_SOURCE`, the brand files they come from. Generated; never edit it by hand.
 - **`color-read`:** `readColor(svg)`: the one color of a brand `index.svg` (its root's `rgb()` fill) as hex.
 - **`drawing-read`:** `readDrawing(svg)`: reads a brand `index.svg` (as sharadox-brand-generator writes it) into a
@@ -128,10 +129,27 @@ defaults are zero-weight, `:where()`) or the custom property `--sharadox-credit-
   out. Types `Drawing` and `DrawingPath` from `drawing-read/type`.
 - **`drawing-graphic`:** `DrawingGraphic({ drawing, label, color, className? })`: any `Drawing` as inline SVG, filled
   in `color` (through `--sharadox-brand-color` and a zero-weight rule), as the components above draw theirs.
+- **`product-find`:** `findProducts(configuration)`: the products and main sections the brand's configuration declares,
+  one per phrase named `<key>/name`, in order (`["design", "portfolio"]`); `pnpm brand-drawings` draws one name each.
 - **`brand-folder-find`:** `findBrandFolder(start)`: the `sharadox-brand` checkout beside `start` or beside a folder
   above it (Node only). Kept for compatibility: the brand's files are now in this library.
 - **Generated components:** one per `index.svg`, at the same path (`icon/rounded/inherit/brand` exports
   `IconRoundedInheritBrand({ label?, ...svgProperties })`), see [The generated assets](#the-generated-assets).
+
+## A product's or main section's name
+
+Every Sharadox product (Sharadox Design) and every main section of a Sharadox site (sharadox.com's Portfolio; a Blog
+later) has its name drawn like the Sharadox name, for its lockup "[icon] Sharadox / Portfolio" in the header and on its
+share cards. The brand's configuration is the one place it is declared:
+
+1. its text in `source/generator/input/<key>/name/index.txt` ("Portfolio", no newline), the key being the section's
+   first path segment on the site (`/portfolio/…`) or the product's;
+2. a phrase `<key>/name` in `source/generator/input/index.json`, a copy of `design/name`'s;
+3. `pnpm brand-generate`: the name's files in `source/<key>/name/…`, its letters, the checksum list, and its drawing
+   in `SHARADOX_PRODUCT_NAME`, `SHARADOX_PRODUCT_TEXT` and the type `SharadoxProduct`.
+
+`SharadoxProductLockup`, `SHARADOX_PRODUCT_LABEL` and sharadox-web-library's header and share cards then follow from
+it; a test fails while a declared name has no drawing.
 
 ## The drawings
 
@@ -141,6 +159,7 @@ defaults are zero-weight, `:where()`) or the custom property `--sharadox-credit-
 | `SHARADOX_ICON`                | `source/icon/rounded/inherit/brand/index.svg`                                                            |
 | `SHARADOX_NAME`                | `source/name/left-to-right/sans-serif/emphasis/emphasis/black/brand/index.svg`                           |
 | `SHARADOX_PRODUCT_NAME.design` | `source/design/name/left-to-right/sans-serif/emphasis/emphasis/black/brand/index.svg`                    |
+| `SHARADOX_PRODUCT_NAME.<key>`  | `source/<key>/name/left-to-right/sans-serif/emphasis/emphasis/black/brand/index.svg`                     |
 
 Each drawing is in one color, so only the shapes are copied, and the colors once from the logotype (`brand`) and the
 description (`middleground`) in the `black` and `white` color styles. `pnpm brand-generate` runs `pnpm brand-drawings` after generating; the test `brand-drawing/unit-test.ts` fails while

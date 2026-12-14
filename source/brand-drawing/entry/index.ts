@@ -7,12 +7,25 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readColor } from "@sharadox/sharadox-brand-web-library/color-read";
 import { readDrawing } from "@sharadox/sharadox-brand-web-library/drawing-read";
+import { findProducts } from "@sharadox/sharadox-brand-web-library/product-find";
+
+const brand = fileURLToPath(new URL("../../../", import.meta.url));
+
+/** Every product and main section the configuration declares (a phrase `<key>/name`): "design", "portfolio"… */
+const PRODUCTS = findProducts(
+  JSON.parse(readFileSync(join(brand, "source/generator/input/index.json"), "utf8")) as { phrases: { name: string }[] },
+);
 
 const SOURCE = {
   logotype: "source/logotype/left-to-right/left-to-right/sans-serif/emphasis/emphasis/rounded/black/brand/index.svg",
   icon: "source/icon/rounded/inherit/brand/index.svg",
   name: "source/name/left-to-right/sans-serif/emphasis/emphasis/black/brand/index.svg",
-  product: { design: "source/design/name/left-to-right/sans-serif/emphasis/emphasis/black/brand/index.svg" },
+  product: Object.fromEntries(
+    PRODUCTS.map((product) => [
+      product,
+      `source/${product}/name/left-to-right/sans-serif/emphasis/emphasis/black/brand/index.svg`,
+    ]),
+  ),
 };
 
 /** Where each color style's colors are read: the logotype in `brand`, the description in `middleground`. */
@@ -26,8 +39,9 @@ const COLOR_SOURCE = Object.fromEntries(
   ]),
 ) as Record<"black" | "white", Record<"brand" | "middleground", string>>;
 
-const brand = fileURLToPath(new URL("../../../", import.meta.url));
 const drawing = (path: string) => JSON.stringify(readDrawing(readFileSync(join(brand, path), "utf8")), null, 2);
+const product = (key: string) => `  ${JSON.stringify(key)}: ${drawing(SOURCE.product[key]!)},`;
+const text = (key: string) => readFileSync(join(brand, "source", key, "name", "index.txt"), "utf8").trim();
 const colors = JSON.stringify(
   Object.fromEntries(
     Object.entries(COLOR_SOURCE).map(([style, palettes]) => [
@@ -47,7 +61,6 @@ const colors = JSON.stringify(
 writeFileSync(
   new URL("../index.ts", import.meta.url),
   `import type { SharadoxColors } from "@sharadox/sharadox-brand-web-library/brand-color/type";
-import type { SharadoxProduct } from "@sharadox/sharadox-brand-web-library/sharadox-product-name/type";
 import type { Drawing } from "@sharadox/sharadox-brand-web-library/drawing-read/type";
 
 /*
@@ -85,15 +98,29 @@ export const SHARADOX_ICON: Drawing = ${drawing(SOURCE.icon)};
 export const SHARADOX_NAME: Drawing = ${drawing(SOURCE.name)};
 
 /**
- * The names of the Sharadox products, each drawn exactly like the Sharadox name (typeface, weight, height, baseline):
- * \`design\` is "Design", for Sharadox Design.
+ * The names of the Sharadox products and of the Sharadox sites' main sections, each drawn exactly like the Sharadox
+ * name (typeface, weight, height, baseline), one per phrase \`<key>/name\` in the configuration: \`design\` is "Design",
+ * for Sharadox Design; \`portfolio\` is "Portfolio", for sharadox.com's portfolio.
  *
  * @example
  * drawingSvg(SHARADOX_PRODUCT_NAME.design, { color: "#ffffff", height: 64 });
  */
-export const SHARADOX_PRODUCT_NAME: Record<SharadoxProduct, Drawing> = {
-  design: ${drawing(SOURCE.product.design)},
+export const SHARADOX_PRODUCT_NAME: Record<${PRODUCTS.map((key) => JSON.stringify(key)).join(" | ")}, Drawing> = {
+${PRODUCTS.map(product).join("\n")}
 };
+
+/**
+ * Each product's and main section's name as written (\`source/<key>/name/index.txt\`), for its full name
+ * ("Sharadox Design").
+ *
+ * @example
+ * SHARADOX_PRODUCT_TEXT.portfolio; // "Portfolio"
+ */
+export const SHARADOX_PRODUCT_TEXT: Record<keyof typeof SHARADOX_PRODUCT_NAME, string> = ${JSON.stringify(
+    Object.fromEntries(PRODUCTS.map((key) => [key, text(key)])),
+    null,
+    2,
+  )};
 
 /** Where in this library each color style's colors are read. */
 export const BRAND_COLOR_SOURCE = ${JSON.stringify(COLOR_SOURCE, null, 2)};
