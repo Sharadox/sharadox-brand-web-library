@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-brand-web-library`, newest first.
 
+## 0.4.1
+
+The documentation reads every generated component, however deep its folder (`source/**/index.tsx`, the `structure-dir` router), and a test keeps it so.
+
 ## 0.4.0
 
 Portfolio, the name of sharadox.com's portfolio, drawn like the Sharadox name (source/portfolio/name/…), for its lockup "[icon] Sharadox / Portfolio". Products and main sections now come from the configuration alone: every phrase named <key>/name gives SHARADOX_PRODUCT_NAME, SHARADOX_PRODUCT_TEXT, the SharadoxProduct type and SHARADOX_PRODUCT_LABEL their key (findProducts reads them; a test fails while one has no drawing).
