@@ -1,6 +1,6 @@
 {
   "name": "@sharadox/sharadox-brand-web-library",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "The Sharadox brand: every generated asset (icons, logotypes, names, backgrounds, QR codes, print cards) with a React component per SVG, and the logotype, icon and website credit components that follow the page's color style.",
   "private": false,
   "license": "SEE LICENSE IN LICENSE.md",
@@ -68,8 +68,8 @@
     "*.{json,md,yml,yaml,scss}": "prettier --write"
   },
   "dependencies": {
-    "@sharadox/icon-web-library": "0.9.1-development.87",
-    "@sharadox/web-library": "^0.11.1"
+    "@sharadox/icon-web-library": "0.9.1-development.94",
+    "@sharadox/web-library": "0.12.1-development.75"
   },
   "devDependencies": {
     "@sharadox/brand-generator-web-library": "0.1.0-development.3",

@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-brand-web-library`, newest first.
 
+## 0.4.2
+
+Uses the newest development builds (web-library 0.12.1-development.75 and the libraries below it), so the Luis Pires Decor sites install one copy of each.
+
 ## 0.4.1
 
 The documentation reads every generated component, however deep its folder (`source/**/index.tsx`, the `structure-dir` router), and a test keeps it so.
