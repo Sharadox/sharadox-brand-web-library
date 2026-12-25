@@ -3,7 +3,7 @@ import type { SharadoxColorStyle } from "@sharadox/sharadox-brand-web-library/br
 
 /**
  * The Sharadox products and main sections with a name of their own in the brand: `design`, Sharadox Design (a free
- * product); `portfolio`, sharadox.com's portfolio. One per phrase `<key>/name` in the brand's configuration.
+ * product); `portfolio`, sharadox.com's portfolio; `account`, the Sharadox Account (account.sharadox.com). One per phrase `<key>/name` in the brand's configuration.
  */
 export type SharadoxProduct = keyof typeof SHARADOX_PRODUCT_NAME;
 
