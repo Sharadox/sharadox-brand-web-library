@@ -29,5 +29,9 @@ test("every product or main section is named after Sharadox and its own name", (
   expect(screen.getByRole("img", { name: "Sharadox Portfolio" }).getAttribute("viewBox")).toBe(
     `0 0 ${SHARADOX_PRODUCT_NAME.portfolio.width} 32`,
   );
-  expect(SHARADOX_PRODUCT_LABEL).toEqual({ design: "Sharadox Design", portfolio: "Sharadox Portfolio" });
+  expect(SHARADOX_PRODUCT_LABEL).toEqual({
+    design: "Sharadox Design",
+    portfolio: "Sharadox Portfolio",
+    account: "Sharadox Account",
+  });
 });

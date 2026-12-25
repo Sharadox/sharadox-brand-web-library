@@ -96,7 +96,7 @@ defaults are zero-weight, `:where()`) or the custom property `--sharadox-credit-
   square, in the brand color of its place; named like the logotype.
 - **`sharadox-product-name`:** `SharadoxProductName({ product, label?, colorStyle?, className? })`: a Sharadox
   product's or main section's name (`design`: "Design", for Sharadox Design, a free product; `portfolio`: "Portfolio",
-  for sharadox.com's portfolio) drawn exactly like the Sharadox name in the
+  for sharadox.com's portfolio; `account`: "Account", for the Sharadox Account at account.sharadox.com) drawn exactly like the Sharadox name in the
   logotype, one em high on the same grid, so it shares the logotype's baseline at the same height; named after the
   product ("Sharadox Design"). Type `SharadoxProduct` from `sharadox-product-name/type` (every key the configuration
   declares); `SHARADOX_PRODUCT_LABEL` the full names ("Sharadox " and the name's text).
@@ -130,7 +130,7 @@ defaults are zero-weight, `:where()`) or the custom property `--sharadox-credit-
 - **`drawing-graphic`:** `DrawingGraphic({ drawing, label, color, className? })`: any `Drawing` as inline SVG, filled
   in `color` (through `--sharadox-brand-color` and a zero-weight rule), as the components above draw theirs.
 - **`product-find`:** `findProducts(configuration)`: the products and main sections the brand's configuration declares,
-  one per phrase named `<key>/name`, in order (`["design", "portfolio"]`); `pnpm brand-drawings` draws one name each.
+  one per phrase named `<key>/name`, in order (`["design", "portfolio", "account"]`); `pnpm brand-drawings` draws one name each.
 - **`brand-folder-find`:** `findBrandFolder(start)`: the `sharadox-brand` checkout beside `start` or beside a folder
   above it (Node only). Kept for compatibility: the brand's files are now in this library.
 - **Generated components:** one per `index.svg`, at the same path (`icon/rounded/inherit/brand` exports
