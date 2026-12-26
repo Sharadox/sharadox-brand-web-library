@@ -1,0 +1,31 @@
+// Every part is one em high on the brand's 32 grid, the names' baseline at 24 and the slash drawn on it, so centering
+// them lines them up on one baseline. The gaps are the logotype's (8 of 32): between the icon and the name, and from
+// the slash's ink to the names on either side (the slash's box is 32 wide, its ink 11.36 to 20.64, so its margins take
+// back 11.36). Zero-weight: a class the site passes wins.
+:where(.lockup) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  line-height: 1;
+}
+
+:where(.icon, .name, .product) {
+  display: block;
+  flex: none;
+}
+
+// The custom property hides the Sharadox name where the site has no room for it (its phone width): "[icon] / Design".
+:where(.name) {
+  display: var(--sharadox-product-lockup-name-display, block);
+}
+
+:where(.separator) {
+  display: block;
+  flex: none;
+  margin-inline: calc(-11.36em / 32);
+  color: var(--sharadox-brand-color);
+
+  svg {
+    display: block;
+  }
+}

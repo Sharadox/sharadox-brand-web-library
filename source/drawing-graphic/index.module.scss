@@ -1,0 +1,6 @@
+// Zero-weight default: the drawing is filled in the color its component chose (`--sharadox-brand-color`, set on the
+// element), so a class a site passes still wins. A browser without `light-dark()` drops the value and the drawing
+// takes the text's color.
+:where(.drawing) {
+  color: var(--sharadox-brand-color);
+}

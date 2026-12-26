@@ -1,0 +1,20 @@
+import type { SVGProps } from "react";
+
+/**
+ * `source/u/left-to-right/sans-serif/text/uppercase/black/middleground/index.svg` as inline SVG. Named `label` for assistive technology (hidden from it
+ * without one); other properties go to the `<svg>` (a `className`, a size).
+ *
+ * @example
+ * <ULeftToRightSansSerifTextUppercaseBlackMiddleground label="u" className={styles.image} />
+ */
+export function ULeftToRightSansSerifTextUppercaseBlackMiddleground({
+  label,
+  ...properties
+}: SVGProps<SVGSVGElement> & { label?: string }) {
+  const named = label ? { role: "img", "aria-label": label } : { "aria-hidden": true };
+  return (
+    <svg viewBox="0 0 11.77 32" fill="rgb(161 161 161)" stroke="none" strokeWidth="0" {...named} {...properties}>
+      <path d="M 5.896 24.352 C 9.504 24.352 11.77 22.108 11.77 18.544 L 11.77 8.38 L 9.878 8.38 L 9.878 18.544 C 9.878 21.074 8.426 22.504 5.896 22.504 C 3.344 22.504 1.892 21.074 1.892 18.544 L 1.892 8.38 L 0 8.38 L 0 18.544 C 0 22.108 2.266 24.352 5.896 24.352 Z" />
+    </svg>
+  );
+}

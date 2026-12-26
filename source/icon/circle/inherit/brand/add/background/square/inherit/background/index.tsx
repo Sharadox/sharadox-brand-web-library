@@ -1,0 +1,40 @@
+import type { SVGProps } from "react";
+
+/**
+ * `source/icon/circle/inherit/brand/add/background/square/inherit/background/index.svg` as inline SVG. Named `label` for assistive technology (hidden from it
+ * without one); other properties go to the `<svg>` (a `className`, a size).
+ *
+ * @example
+ * <IconCircleInheritBrandAddBackgroundSquareInheritBackground label="icon" className={styles.image} />
+ */
+export function IconCircleInheritBrandAddBackgroundSquareInheritBackground({
+  label,
+  ...properties
+}: SVGProps<SVGSVGElement> & { label?: string }) {
+  const named = label ? { role: "img", "aria-label": label } : { "aria-hidden": true };
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      fillRule="evenodd"
+      stroke="none"
+      strokeWidth="0"
+      style={{ fill: "light-dark(rgb(0 0 0), rgb(255 255 255))" }}
+      {...named}
+      {...properties}
+    >
+      <rect
+        x="0"
+        y="0"
+        width="64"
+        height="64"
+        rx="0"
+        ry="0"
+        style={{ fill: "light-dark(rgb(255 255 255), rgb(0 0 0))" }}
+      />
+      <path
+        d="M 1.999786365543 0 L 30.078779632405 0 A 1.921220367595 1.921220367595 0 0 1 32 1.921220367595 A 1.921220367595 1.921220367595 0 0 1 31.299818162732 3.404511508376 L 17.55078125 14.72265625 L 31.414276134457 28.586151134457 A 1.999786365543 1.999786365543 0 0 1 32 30.000213634457 A 1.999786365543 1.999786365543 0 0 1 30.000213634457 32 L 1.921220367595 32 A 1.921220367595 1.921220367595 0 0 1 0 30.078779632405 A 1.921220367595 1.921220367595 0 0 1 0.700181837268 28.595488491624 L 14.44921875 17.27734375 L 0.585723865543 3.413848865543 A 1.999786365543 1.999786365543 0 0 1 0 1.999786365543 A 1.999786365543 1.999786365543 0 0 1 1.999786365543 0 Z M 6.828125 4 L 25.87890625 4 L 17.27734375 14.44921875 Z M 14.72265625 17.55078125 L 25.171875 28 L 6.12109375 28 Z"
+        transform="translate(16 16)"
+      />
+    </svg>
+  );
+}

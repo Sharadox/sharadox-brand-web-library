@@ -2,3 +2,5 @@ distribution/
 documentation/
 pnpm-lock.yaml
 coverage/
+# The hand-drawn inputs stay exactly as they were drawn.
+source/generator/input/
