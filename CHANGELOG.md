@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-brand-web-library`, newest first.
 
+## 0.6.0
+
+Sharadox Calendar and Sharadox Credentials: their names for the product lockups, and an installable app icon each (a calendar page and a padlock with the Sharadox mark), in every corner and color style.
+
 ## 0.5.0
 
 The Sharadox Account's name (account/name, "Account"), for its lockup "[icon] Sharadox / Account" on account.sharadox.com.

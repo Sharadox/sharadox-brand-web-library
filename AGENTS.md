@@ -23,7 +23,7 @@ exact SHA-256 list.
     whole configuration (brand-generator-web-library's AGENTS.md documents every key); `generator/checksum.txt`: the
     SHA-256 of every generated file
   - **generated** (never edit by hand; `pnpm brand-generate`): `icon/`, `logotype/`, `background/`, `name/`,
-    `design/`, `portfolio/`, `description/`, `email/`, `website/`, `text/separator/`, and the character folders (`a/`, `at-sign/`,
+    `design/`, `portfolio/`, `account/`, `calendar/` and `credentials/` (names, and the product app icons `calendar/icon/`, `credentials/icon/`), `description/`, `email/`, `website/`, `text/separator/`, and the character folders (`a/`, `at-sign/`,
     `full-stop/`…), each folder with its files and `index.tsx`
   - `brand-asset-check/`: the test that every generated file matches the checksum list and every component draws its SVG
   - `product-find/`: the products and main sections the configuration declares (phrases `<key>/name`)

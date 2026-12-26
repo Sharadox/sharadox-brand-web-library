@@ -40,6 +40,13 @@ A component passes every other SVG property to its `<svg>`; an `inherit` asset d
 `<domain>/source/<item>/…` (the same path), copied from `node_modules/@sharadox/sharadox-brand-web-library/distribution/`
 into `public/source/` by its build; never as pages.
 
+**Product app icons.** Sharadox Calendar and Sharadox Credentials have an installable icon of their own (the
+configuration's `icon.folders`, each drawn by hand in `source/generator/input/<product>/icon/…`): a calendar page and a
+padlock, each with the Sharadox mark in a window, drawn like the Sharadox icon in every corner and color style, at
+`source/<calendar|credentials>/icon/<square|rounded|circle>/<black|white|inherit>/brand/` (`16x16.png` … `512x512.png`,
+`favicon.ico`, `index.svg`) and on the square background at `…/brand/add/background/square/<black|white>/background/`
+(for web manifests and home screens). A test (`product-icon-check`) checks every size is there.
+
 Regenerate after any change to the inputs or the configuration: `pnpm brand-generate` (needs Inkscape, ImageMagick and
 the Geist fonts; see brand-generator-web-library). It rewrites the assets, the components, `source/generator/checksum.txt`
 (the SHA-256 of every generated file) and the drawings below. A test checks every generated file against that list and
@@ -96,7 +103,9 @@ defaults are zero-weight, `:where()`) or the custom property `--sharadox-credit-
   square, in the brand color of its place; named like the logotype.
 - **`sharadox-product-name`:** `SharadoxProductName({ product, label?, colorStyle?, className? })`: a Sharadox
   product's or main section's name (`design`: "Design", for Sharadox Design, a free product; `portfolio`: "Portfolio",
-  for sharadox.com's portfolio; `account`: "Account", for the Sharadox Account at account.sharadox.com) drawn exactly like the Sharadox name in the
+  for sharadox.com's portfolio; `account`: "Account", for the Sharadox Account at account.sharadox.com; `calendar`:
+  "Calendar", for Sharadox Calendar at calendar.sharadox.com; `credentials`: "Credentials", for Sharadox Credentials at
+  credentials.sharadox.com) drawn exactly like the Sharadox name in the
   logotype, one em high on the same grid, so it shares the logotype's baseline at the same height; named after the
   product ("Sharadox Design"). Type `SharadoxProduct` from `sharadox-product-name/type` (every key the configuration
   declares); `SHARADOX_PRODUCT_LABEL` the full names ("Sharadox " and the name's text).
@@ -130,7 +139,7 @@ defaults are zero-weight, `:where()`) or the custom property `--sharadox-credit-
 - **`drawing-graphic`:** `DrawingGraphic({ drawing, label, color, className? })`: any `Drawing` as inline SVG, filled
   in `color` (through `--sharadox-brand-color` and a zero-weight rule), as the components above draw theirs.
 - **`product-find`:** `findProducts(configuration)`: the products and main sections the brand's configuration declares,
-  one per phrase named `<key>/name`, in order (`["design", "portfolio", "account"]`); `pnpm brand-drawings` draws one name each.
+  one per phrase named `<key>/name`, in order (`["design", "portfolio", "account", "calendar", "credentials"]`); `pnpm brand-drawings` draws one name each.
 - **`brand-folder-find`:** `findBrandFolder(start)`: the `sharadox-brand` checkout beside `start` or beside a folder
   above it (Node only). Kept for compatibility: the brand's files are now in this library.
 - **Generated components:** one per `index.svg`, at the same path (`icon/rounded/inherit/brand` exports
