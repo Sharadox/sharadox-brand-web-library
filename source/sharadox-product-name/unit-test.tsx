@@ -33,5 +33,7 @@ test("every product or main section is named after Sharadox and its own name", (
     design: "Sharadox Design",
     portfolio: "Sharadox Portfolio",
     account: "Sharadox Account",
+    calendar: "Sharadox Calendar",
+    credentials: "Sharadox Credentials",
   });
 });
