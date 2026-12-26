@@ -121,7 +121,7 @@
   "separator": "·",
   "icon": {
     "palette": "brand",
-    "folders": ["calendar/icon", "credentials/icon"],
+    "folders": ["calendar/icon", "credentials/icon", "calendar/glyph", "credentials/glyph"],
     "cornerStyles": ["square", "rounded", "circle"],
     "colorStyles": ["black", "white", "inherit"],
     "exports": {

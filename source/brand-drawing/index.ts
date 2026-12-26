@@ -18,6 +18,10 @@ export const BRAND_DRAWING_SOURCE = {
     calendar: "source/calendar/name/left-to-right/sans-serif/emphasis/emphasis/black/brand/index.svg",
     credentials: "source/credentials/name/left-to-right/sans-serif/emphasis/emphasis/black/brand/index.svg",
   },
+  productIcon: {
+    calendar: "source/calendar/glyph/rounded/inherit/brand/index.svg",
+    credentials: "source/credentials/glyph/rounded/inherit/brand/index.svg",
+  },
 };
 
 /**
@@ -451,6 +455,41 @@ export const SHARADOX_PRODUCT_NAME: Record<"design" | "portfolio" | "account" | 
         x: 0,
         y: 0,
         evenOdd: false,
+      },
+    ],
+  },
+};
+
+/**
+ * The header icons of the Sharadox products that have one (owner's rule, 2026-12-26: their lockup is "[icon] /
+ * [product icon] [product name]"), one per icon folder `<key>/glyph` in the configuration, with rounded corners on
+ * a 32 by 32 grid like the Sharadox icon: `calendar`, a calendar page; `credentials`, a padlock.
+ *
+ * @example
+ * drawingSvg(SHARADOX_PRODUCT_ICON.calendar, { color: "#ffffff", height: 28 });
+ */
+export const SHARADOX_PRODUCT_ICON: Record<"calendar" | "credentials", Drawing> = {
+  calendar: {
+    width: 32,
+    height: 32,
+    paths: [
+      {
+        d: "M 1 4 L 4 4 A 1 1 0 0 1 5 5 L 5 9 L 11 9 L 11 5 A 1 1 0 0 1 12 4 L 20 4 A 1 1 0 0 1 21 5 L 21 9 L 27 9 L 27 5 A 1 1 0 0 1 28 4 L 31 4 A 1 1 0 0 1 32 5 L 32 31 A 1 1 0 0 1 31 32 L 1 32 A 1 1 0 0 1 0 31 L 0 5 A 1 1 0 0 1 1 4 Z M 3 11 L 29 11 L 29 29 L 3 29 Z M 7 0 L 9 0 A 1 1 0 0 1 10 1 L 10 7 A 1 1 0 0 1 9 8 L 7 8 A 1 1 0 0 1 6 7 L 6 1 A 1 1 0 0 1 7 0 Z M 23 0 L 25 0 A 1 1 0 0 1 26 1 L 26 7 A 1 1 0 0 1 25 8 L 23 8 A 1 1 0 0 1 22 7 L 22 1 A 1 1 0 0 1 23 0 Z M 19 18 L 23 18 A 1 1 0 0 1 24 19 L 24 23 A 1 1 0 0 1 23 24 L 19 24 A 1 1 0 0 1 18 23 L 18 19 A 1 1 0 0 1 19 18 Z",
+        x: 0,
+        y: 0,
+        evenOdd: true,
+      },
+    ],
+  },
+  credentials: {
+    width: 32,
+    height: 32,
+    paths: [
+      {
+        d: "M 4 13 L 9 13 L 9 1 A 1 1 0 0 1 10 0 L 22 0 A 1 1 0 0 1 23 1 L 23 13 L 28 13 A 1 1 0 0 1 29 14 L 29 31 A 1 1 0 0 1 28 32 L 4 32 A 1 1 0 0 1 3 31 L 3 14 A 1 1 0 0 1 4 13 Z M 13 4 L 19 4 L 19 13 L 13 13 Z M 6 16 L 26 16 L 26 29 L 6 29 Z M 15 19 L 17 19 A 1 1 0 0 1 18 20 L 18 25 A 1 1 0 0 1 17 26 L 15 26 A 1 1 0 0 1 14 25 L 14 20 A 1 1 0 0 1 15 19 Z",
+        x: 0,
+        y: 0,
+        evenOdd: true,
       },
     ],
   },

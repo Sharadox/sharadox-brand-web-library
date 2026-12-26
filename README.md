@@ -42,7 +42,7 @@ into `public/source/` by its build; never as pages.
 
 **Product app icons.** Sharadox Calendar and Sharadox Credentials have an installable icon of their own (the
 configuration's `icon.folders`, each drawn by hand in `source/generator/input/<product>/icon/…`): a calendar page and a
-padlock, each with the Sharadox mark in a window, drawn like the Sharadox icon in every corner and color style, at
+padlock, each with the Sharadox mark in a window (and, without the mark, the header icons `<product>/glyph`), drawn like the Sharadox icon in every corner and color style, at
 `source/<calendar|credentials>/icon/<square|rounded|circle>/<black|white|inherit>/brand/` (`16x16.png` … `512x512.png`,
 `favicon.ico`, `index.svg`) and on the square background at `…/brand/add/background/square/<black|white>/background/`
 (for web manifests and home screens). A test (`product-icon-check`) checks every size is there.
@@ -109,8 +109,13 @@ defaults are zero-weight, `:where()`) or the custom property `--sharadox-credit-
   logotype, one em high on the same grid, so it shares the logotype's baseline at the same height; named after the
   product ("Sharadox Design"). Type `SharadoxProduct` from `sharadox-product-name/type` (every key the configuration
   declares); `SHARADOX_PRODUCT_LABEL` the full names ("Sharadox " and the name's text).
-- **`sharadox-product-lockup`:** `SharadoxProductLockup({ product, label?, colorStyle?, className? })`: a product's
-  lockup, "[icon] Sharadox / Design": the icon and the Sharadox name as the logotype draws them (gap 8 of 32),
+- **`sharadox-product-lockup`:** `SharadoxProductLockup({ product, part?, label?, colorStyle?, className? })`: a
+  product's lockup. **A product with a header icon** (`SHARADOX_PRODUCT_ICON`: Calendar, Credentials; owner's rule,
+  2026-12-26) is "[icon] / [product icon] Calendar", the same on phones, with no Sharadox name. Its `part`s, `owner`
+  (the icon), `separator` (the slash) and `product` (the product's icon and name), side by side in a row with the
+  lockup's gap (`0.25em`), draw the whole exactly, so the header makes the owner's icon one link (sharadox.com) and the
+  product another (its home); a part is hidden unless given a `label`. **Deprecated, for the others** (Design,
+  Portfolio, Account, until their sites show the plain logo): "[icon] Sharadox / Design": the icon and the Sharadox name as the logotype draws them (gap 8 of 32),
   icon-web-library's `slash` (with the weight of the type) in the brand's middleground (`#5e5e5e` on light, `#a1a1a1`
   on dark), then the product's name, 8 of 32 from the slash's ink on each side. Every part is one em high, so they sit on
   one baseline, centered with the icon; size it with `font-size`. Where the site has no room for the Sharadox name (its
@@ -138,6 +143,9 @@ defaults are zero-weight, `:where()`) or the custom property `--sharadox-credit-
   out. Types `Drawing` and `DrawingPath` from `drawing-read/type`.
 - **`drawing-graphic`:** `DrawingGraphic({ drawing, label, color, className? })`: any `Drawing` as inline SVG, filled
   in `color` (through `--sharadox-brand-color` and a zero-weight rule), as the components above draw theirs.
+- **`product-icon-find`:** `findProductIcons(configuration)`: the products with a header icon, one per icon folder
+  `<key>/glyph` in the configuration (`["calendar", "credentials"]`); `pnpm brand-drawings` draws one icon each in
+  `SHARADOX_PRODUCT_ICON`.
 - **`product-find`:** `findProducts(configuration)`: the products and main sections the brand's configuration declares,
   one per phrase named `<key>/name`, in order (`["design", "portfolio", "account", "calendar", "credentials"]`); `pnpm brand-drawings` draws one name each.
 - **`brand-folder-find`:** `findBrandFolder(start)`: the `sharadox-brand` checkout beside `start` or beside a folder
@@ -169,6 +177,7 @@ it; a test fails while a declared name has no drawing.
 | `SHARADOX_NAME`                | `source/name/left-to-right/sans-serif/emphasis/emphasis/black/brand/index.svg`                           |
 | `SHARADOX_PRODUCT_NAME.design` | `source/design/name/left-to-right/sans-serif/emphasis/emphasis/black/brand/index.svg`                    |
 | `SHARADOX_PRODUCT_NAME.<key>`  | `source/<key>/name/left-to-right/sans-serif/emphasis/emphasis/black/brand/index.svg`                     |
+| `SHARADOX_PRODUCT_ICON.<key>`  | `source/<key>/glyph/rounded/inherit/brand/index.svg`                                                     |
 
 Each drawing is in one color, so only the shapes are copied, and the colors once from the logotype (`brand`) and the
 description (`middleground`) in the `black` and `white` color styles. `pnpm brand-generate` runs `pnpm brand-drawings` after generating; the test `brand-drawing/unit-test.ts` fails while

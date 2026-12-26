@@ -10,6 +10,7 @@ import {
   SHARADOX_ICON,
   SHARADOX_LOGOTYPE,
   SHARADOX_NAME,
+  SHARADOX_PRODUCT_ICON,
   SHARADOX_PRODUCT_NAME,
   SHARADOX_PRODUCT_TEXT,
 } from "@sharadox/sharadox-brand-web-library/brand-drawing";
@@ -29,6 +30,9 @@ test("the drawings are the brand's generated files as they are now (run pnpm bra
     expect(SHARADOX_PRODUCT_TEXT[product]).toBe(
       readFileSync(join(brand, "source", product, "name", "index.txt"), "utf8").trim(),
     );
+  }
+  for (const product of Object.keys(SHARADOX_PRODUCT_ICON) as (keyof typeof SHARADOX_PRODUCT_ICON)[]) {
+    expect(SHARADOX_PRODUCT_ICON[product]).toEqual(read(BRAND_DRAWING_SOURCE.productIcon[product]));
   }
   const color = (path: string) => readColor(readFileSync(join(brand, path), "utf8"));
   for (const style of ["black", "white"] as const) {
@@ -61,6 +65,10 @@ test("the logotype is the rounded left-to-right one, the icon at its start, and 
       account: "source/account/name/left-to-right/sans-serif/emphasis/emphasis/black/brand/index.svg",
       calendar: "source/calendar/name/left-to-right/sans-serif/emphasis/emphasis/black/brand/index.svg",
       credentials: "source/credentials/name/left-to-right/sans-serif/emphasis/emphasis/black/brand/index.svg",
+    },
+    productIcon: {
+      calendar: "source/calendar/glyph/rounded/inherit/brand/index.svg",
+      credentials: "source/credentials/glyph/rounded/inherit/brand/index.svg",
     },
   });
   expect(SHARADOX_ICON).toMatchObject({ width: 32, height: 32 });
@@ -102,4 +110,15 @@ test("every product or main section the configuration declares (a phrase <key>/n
     calendar: "Calendar",
     credentials: "Credentials",
   });
+});
+
+test("the products' header icons: one per icon folder <key>/glyph, rounded, 32 by 32 like the Sharadox icon", () => {
+  expect(BRAND_DRAWING_SOURCE.productIcon).toEqual({
+    calendar: "source/calendar/glyph/rounded/inherit/brand/index.svg",
+    credentials: "source/credentials/glyph/rounded/inherit/brand/index.svg",
+  });
+  for (const drawing of Object.values(SHARADOX_PRODUCT_ICON)) {
+    expect(drawing).toMatchObject({ width: 32, height: 32 });
+    expect(drawing.paths).toHaveLength(1);
+  }
 });

@@ -11,15 +11,22 @@ const configuration = JSON.parse(readFileSync(join(repository, "source/generator
   icon: { folders?: string[] };
 };
 
-test("Sharadox Calendar and Sharadox Credentials have an icon of their own, beside their name", () => {
-  expect(configuration.icon.folders).toEqual(["calendar/icon", "credentials/icon"]);
+const appIcons = (configuration.icon.folders ?? []).filter((folder) => folder.endsWith("/icon"));
+
+test("Sharadox Calendar and Sharadox Credentials have an app icon and a header icon of their own, beside their name", () => {
+  expect(configuration.icon.folders).toEqual([
+    "calendar/icon",
+    "credentials/icon",
+    "calendar/glyph",
+    "credentials/glyph",
+  ]);
   for (const folder of configuration.icon.folders ?? []) {
     expect(findProducts(configuration)).toContain(folder.split("/")[0]);
   }
 });
 
 test("every product icon is installable: each corner and color style at every size, its favicon and its padded square", () => {
-  for (const folder of configuration.icon.folders ?? []) {
+  for (const folder of appIcons) {
     for (const corner of ["square", "rounded", "circle"]) {
       for (const style of ["black", "white"]) {
         const icon = join(repository, "source", folder, corner, style, "brand");

@@ -8,13 +8,18 @@ import { fileURLToPath } from "node:url";
 import { readColor } from "@sharadox/sharadox-brand-web-library/color-read";
 import { readDrawing } from "@sharadox/sharadox-brand-web-library/drawing-read";
 import { findProducts } from "@sharadox/sharadox-brand-web-library/product-find";
+import { findProductIcons } from "@sharadox/sharadox-brand-web-library/product-icon-find";
 
 const brand = fileURLToPath(new URL("../../../", import.meta.url));
 
 /** Every product and main section the configuration declares (a phrase `<key>/name`): "design", "portfolio"… */
-const PRODUCTS = findProducts(
-  JSON.parse(readFileSync(join(brand, "source/generator/input/index.json"), "utf8")) as { phrases: { name: string }[] },
-);
+const CONFIGURATION = JSON.parse(readFileSync(join(brand, "source/generator/input/index.json"), "utf8")) as {
+  phrases: { name: string }[];
+  icon: { folders?: string[] };
+};
+const PRODUCTS = findProducts(CONFIGURATION);
+/** The products with a header icon (an icon folder `<key>/glyph`): "calendar", "credentials". */
+const PRODUCT_ICONS = findProductIcons(CONFIGURATION);
 
 const SOURCE = {
   logotype: "source/logotype/left-to-right/left-to-right/sans-serif/emphasis/emphasis/rounded/black/brand/index.svg",
@@ -25,6 +30,9 @@ const SOURCE = {
       product,
       `source/${product}/name/left-to-right/sans-serif/emphasis/emphasis/black/brand/index.svg`,
     ]),
+  ),
+  productIcon: Object.fromEntries(
+    PRODUCT_ICONS.map((product) => [product, `source/${product}/glyph/rounded/inherit/brand/index.svg`]),
   ),
 };
 
@@ -41,6 +49,7 @@ const COLOR_SOURCE = Object.fromEntries(
 
 const drawing = (path: string) => JSON.stringify(readDrawing(readFileSync(join(brand, path), "utf8")), null, 2);
 const product = (key: string) => `  ${JSON.stringify(key)}: ${drawing(SOURCE.product[key]!)},`;
+const productIcon = (key: string) => `  ${JSON.stringify(key)}: ${drawing(SOURCE.productIcon[key]!)},`;
 const text = (key: string) => readFileSync(join(brand, "source", key, "name", "index.txt"), "utf8").trim();
 const colors = JSON.stringify(
   Object.fromEntries(
@@ -107,6 +116,18 @@ export const SHARADOX_NAME: Drawing = ${drawing(SOURCE.name)};
  */
 export const SHARADOX_PRODUCT_NAME: Record<${PRODUCTS.map((key) => JSON.stringify(key)).join(" | ")}, Drawing> = {
 ${PRODUCTS.map(product).join("\n")}
+};
+
+/**
+ * The header icons of the Sharadox products that have one (owner's rule, 2026-12-26: their lockup is "[icon] /
+ * [product icon] [product name]"), one per icon folder \`<key>/glyph\` in the configuration, with rounded corners on
+ * a 32 by 32 grid like the Sharadox icon: \`calendar\`, a calendar page; \`credentials\`, a padlock.
+ *
+ * @example
+ * drawingSvg(SHARADOX_PRODUCT_ICON.calendar, { color: "#ffffff", height: 28 });
+ */
+export const SHARADOX_PRODUCT_ICON: Record<${PRODUCT_ICONS.map((key) => JSON.stringify(key)).join(" | ")}, Drawing> = {
+${PRODUCT_ICONS.map(productIcon).join("\n")}
 };
 
 /**
