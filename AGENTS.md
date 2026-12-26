@@ -27,6 +27,7 @@ exact SHA-256 list.
     `full-stop/`…), each folder with its files and `index.tsx`
   - `brand-asset-check/`: the test that every generated file matches the checksum list and every component draws its SVG
   - `product-find/`: the products and main sections the configuration declares (phrases `<key>/name`)
+  - `product-icon-find/`: the products with a header icon (icon folders `<key>/glyph`)
   - `brand-drawing/`: the drawings, **generated** by `brand-drawing/entry` (`pnpm brand-drawings`) from the generated
     files; never edit it by hand
   - `drawing-read/` (reads a brand SVG), `drawing-svg/` (writes one), `drawing-graphic/` (inline SVG),

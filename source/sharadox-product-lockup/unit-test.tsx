@@ -4,6 +4,7 @@ import { ICON_PATHS } from "@sharadox/icon-web-library/icon-path";
 import {
   SHARADOX_ICON,
   SHARADOX_NAME,
+  SHARADOX_PRODUCT_ICON,
   SHARADOX_PRODUCT_NAME,
 } from "@sharadox/sharadox-brand-web-library/brand-drawing";
 import { SharadoxProductLockup } from "@sharadox/sharadox-brand-web-library/sharadox-product-lockup";
@@ -52,4 +53,41 @@ test("a fixed color style where the owner approved one; an empty label when some
   expect((lockup.querySelector(".separator") as HTMLElement).style.getPropertyValue("--sharadox-brand-color")).toBe(
     "#5e5e5e",
   );
+});
+
+test("a product with a header icon: the owner icon, a slash, the product's icon and name, without the Sharadox name", () => {
+  render(<SharadoxProductLockup product="calendar" />);
+  const lockup = screen.getByRole("img", { name: "Sharadox Calendar" });
+  const parts = [...lockup.children];
+  expect(parts.map((part) => part.getAttribute("class"))).toEqual([
+    "drawing icon",
+    "separator",
+    "drawing glyph",
+    "drawing product",
+  ]);
+  const [icon, , glyph, product] = parts;
+  expect(icon!.querySelector("path")!.getAttribute("d")).toBe(SHARADOX_ICON.paths[0]!.d);
+  expect(glyph!.querySelector("path")!.getAttribute("d")).toBe(SHARADOX_PRODUCT_ICON.calendar.paths[0]!.d);
+  expect(product!.querySelectorAll("path")).toHaveLength(SHARADOX_PRODUCT_NAME.calendar.paths.length);
+  expect(lockup.querySelector(".name")).toBeNull();
+});
+
+test("its parts, side by side, are the whole lockup: the owner's icon, the slash, the product's icon and name", () => {
+  const whole = render(<SharadoxProductLockup product="credentials" label="" />).container.firstElementChild!;
+  cleanup();
+  const markup = (["owner", "separator", "product"] as const).map((part) => {
+    const { container } = render(<SharadoxProductLockup product="credentials" part={part} className="link" />);
+    const element = container.firstElementChild!;
+    expect(element.className).toBe("lockup link");
+    expect(element.getAttribute("aria-hidden")).toBe("true");
+    const inner = element.innerHTML;
+    cleanup();
+    return inner;
+  });
+  expect(markup.join("")).toBe(whole.innerHTML);
+});
+
+test("a named part, for a link with no other name", () => {
+  render(<SharadoxProductLockup product="calendar" part="product" label="Sharadox Calendar Home" />);
+  expect(screen.getByRole("img", { name: "Sharadox Calendar Home" }).children).toHaveLength(2);
 });
