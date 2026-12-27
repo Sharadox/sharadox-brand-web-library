@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-brand-web-library`, newest first.
 
+## 0.7.1
+
+Release: Sharadox Calendar and Sharadox Credentials
+
 ## 0.7.0
 
 Product lockups by the owner's rule (2026-12-26): Sharadox Calendar and Sharadox Credentials get a header icon each (SHARADOX_PRODUCT_ICON), and SharadoxProductLockup draws them as "[icon] / [product icon] [name]", whole or in parts (owner, separator, product) for two links. The old "[icon] Sharadox / Design" form is deprecated.
