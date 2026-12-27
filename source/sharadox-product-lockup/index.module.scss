@@ -9,7 +9,7 @@
   line-height: 1;
 }
 
-:where(.icon, .name, .product) {
+:where(.icon, .name, .glyph, .product) {
   display: block;
   flex: none;
 }

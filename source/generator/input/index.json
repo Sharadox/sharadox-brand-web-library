@@ -121,6 +121,7 @@
   "separator": "·",
   "icon": {
     "palette": "brand",
+    "folders": ["calendar/icon", "credentials/icon", "calendar/glyph", "credentials/glyph"],
     "cornerStyles": ["square", "rounded", "circle"],
     "colorStyles": ["black", "white", "inherit"],
     "exports": {
@@ -213,6 +214,48 @@
     },
     {
       "name": "account/name",
+      "directions": ["left-to-right"],
+      "typefaces": ["sans-serif"],
+      "weights": ["emphasis"],
+      "casings": ["emphasis"],
+      "colorStyles": ["black", "white"],
+      "palettes": ["brand"],
+      "exports": {
+        "png": true
+      },
+      "backgrounds": {
+        "cornerStyles": ["square"],
+        "canvases": {
+          "padded": ["black", "white"],
+          "1x1": ["black", "white"],
+          "16x9": ["black", "white"],
+          "9x16": ["black", "white"]
+        }
+      }
+    },
+    {
+      "name": "calendar/name",
+      "directions": ["left-to-right"],
+      "typefaces": ["sans-serif"],
+      "weights": ["emphasis"],
+      "casings": ["emphasis"],
+      "colorStyles": ["black", "white"],
+      "palettes": ["brand"],
+      "exports": {
+        "png": true
+      },
+      "backgrounds": {
+        "cornerStyles": ["square"],
+        "canvases": {
+          "padded": ["black", "white"],
+          "1x1": ["black", "white"],
+          "16x9": ["black", "white"],
+          "9x16": ["black", "white"]
+        }
+      }
+    },
+    {
+      "name": "credentials/name",
       "directions": ["left-to-right"],
       "typefaces": ["sans-serif"],
       "weights": ["emphasis"],

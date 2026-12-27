@@ -10,6 +10,7 @@ import {
   SHARADOX_ICON,
   SHARADOX_LOGOTYPE,
   SHARADOX_NAME,
+  SHARADOX_PRODUCT_ICON,
   SHARADOX_PRODUCT_NAME,
   SHARADOX_PRODUCT_TEXT,
 } from "@sharadox/sharadox-brand-web-library/brand-drawing";
@@ -29,6 +30,9 @@ test("the drawings are the brand's generated files as they are now (run pnpm bra
     expect(SHARADOX_PRODUCT_TEXT[product]).toBe(
       readFileSync(join(brand, "source", product, "name", "index.txt"), "utf8").trim(),
     );
+  }
+  for (const product of Object.keys(SHARADOX_PRODUCT_ICON) as (keyof typeof SHARADOX_PRODUCT_ICON)[]) {
+    expect(SHARADOX_PRODUCT_ICON[product]).toEqual(read(BRAND_DRAWING_SOURCE.productIcon[product]));
   }
   const color = (path: string) => readColor(readFileSync(join(brand, path), "utf8"));
   for (const style of ["black", "white"] as const) {
@@ -59,6 +63,12 @@ test("the logotype is the rounded left-to-right one, the icon at its start, and 
       design: "source/design/name/left-to-right/sans-serif/emphasis/emphasis/black/brand/index.svg",
       portfolio: "source/portfolio/name/left-to-right/sans-serif/emphasis/emphasis/black/brand/index.svg",
       account: "source/account/name/left-to-right/sans-serif/emphasis/emphasis/black/brand/index.svg",
+      calendar: "source/calendar/name/left-to-right/sans-serif/emphasis/emphasis/black/brand/index.svg",
+      credentials: "source/credentials/name/left-to-right/sans-serif/emphasis/emphasis/black/brand/index.svg",
+    },
+    productIcon: {
+      calendar: "source/calendar/glyph/rounded/inherit/brand/index.svg",
+      credentials: "source/credentials/glyph/rounded/inherit/brand/index.svg",
     },
   });
   expect(SHARADOX_ICON).toMatchObject({ width: 32, height: 32 });
@@ -75,12 +85,16 @@ test("the names are drawn on the logotype's grid: the Sharadox name is the logot
   // The logotype is the icon (32), a gap of 8, then the name.
   expect(SHARADOX_LOGOTYPE.width).toBeCloseTo(40 + SHARADOX_NAME.width, 6);
   expect(SHARADOX_NAME.paths).toHaveLength(8);
-  // "Design": six letters; "Portfolio": nine; "Account": seven.
+  // "Design": six letters; "Portfolio": nine; "Account": seven; "Calendar": eight; "Credentials": eleven.
   expect(SHARADOX_PRODUCT_NAME.design.paths).toHaveLength(6);
   expect(SHARADOX_PRODUCT_NAME.portfolio.height).toBe(32);
   expect(SHARADOX_PRODUCT_NAME.portfolio.paths).toHaveLength(9);
   expect(SHARADOX_PRODUCT_NAME.account.height).toBe(32);
   expect(SHARADOX_PRODUCT_NAME.account.paths).toHaveLength(7);
+  expect(SHARADOX_PRODUCT_NAME.calendar.height).toBe(32);
+  expect(SHARADOX_PRODUCT_NAME.calendar.paths).toHaveLength(8);
+  expect(SHARADOX_PRODUCT_NAME.credentials.height).toBe(32);
+  expect(SHARADOX_PRODUCT_NAME.credentials.paths).toHaveLength(11);
 });
 
 test("every product or main section the configuration declares (a phrase <key>/name) has its drawing and text", () => {
@@ -89,5 +103,22 @@ test("every product or main section the configuration declares (a phrase <key>/n
   };
   expect(Object.keys(SHARADOX_PRODUCT_NAME)).toEqual(findProducts(configuration));
   expect(Object.keys(SHARADOX_PRODUCT_TEXT)).toEqual(findProducts(configuration));
-  expect(SHARADOX_PRODUCT_TEXT).toEqual({ design: "Design", portfolio: "Portfolio", account: "Account" });
+  expect(SHARADOX_PRODUCT_TEXT).toEqual({
+    design: "Design",
+    portfolio: "Portfolio",
+    account: "Account",
+    calendar: "Calendar",
+    credentials: "Credentials",
+  });
+});
+
+test("the products' header icons: one per icon folder <key>/glyph, rounded, 32 by 32 like the Sharadox icon", () => {
+  expect(BRAND_DRAWING_SOURCE.productIcon).toEqual({
+    calendar: "source/calendar/glyph/rounded/inherit/brand/index.svg",
+    credentials: "source/credentials/glyph/rounded/inherit/brand/index.svg",
+  });
+  for (const drawing of Object.values(SHARADOX_PRODUCT_ICON)) {
+    expect(drawing).toMatchObject({ width: 32, height: 32 });
+    expect(drawing.paths).toHaveLength(1);
+  }
 });

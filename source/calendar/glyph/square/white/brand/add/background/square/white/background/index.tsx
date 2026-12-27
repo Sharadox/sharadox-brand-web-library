@@ -1,0 +1,32 @@
+import type { SVGProps } from "react";
+
+/**
+ * `source/calendar/glyph/square/white/brand/add/background/square/white/background/index.svg` as inline SVG. Named `label` for assistive technology (hidden from it
+ * without one); other properties go to the `<svg>` (a `className`, a size).
+ *
+ * @example
+ * <CalendarGlyphSquareWhiteBrandAddBackgroundSquareWhiteBackground label="calendar" className={styles.image} />
+ */
+export function CalendarGlyphSquareWhiteBrandAddBackgroundSquareWhiteBackground({
+  label,
+  ...properties
+}: SVGProps<SVGSVGElement> & { label?: string }) {
+  const named = label ? { role: "img", "aria-label": label } : { "aria-hidden": true };
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      fill="rgb(0 0 0)"
+      fillRule="evenodd"
+      stroke="none"
+      strokeWidth="0"
+      {...named}
+      {...properties}
+    >
+      <rect x="0" y="0" width="64" height="64" rx="0" ry="0" fill="rgb(255 255 255)" />
+      <path
+        d="M 0 4 L 5 4 L 5 9 L 11 9 L 11 4 L 21 4 L 21 9 L 27 9 L 27 4 L 32 4 L 32 32 L 0 32 Z M 3 11 L 29 11 L 29 29 L 3 29 Z M 6 0 L 10 0 L 10 8 L 6 8 Z M 22 0 L 26 0 L 26 8 L 22 8 Z M 18 18 L 24 18 L 24 24 L 18 24 Z"
+        transform="translate(16 16)"
+      />
+    </svg>
+  );
+}
