@@ -72,7 +72,7 @@
     "@sharadox/web-library": "^0.12.1"
   },
   "devDependencies": {
-    "@sharadox/brand-generator-web-library": "0.4.0-development.40",
+    "@sharadox/brand-generator-web-library": "^0.4.0",
     "@sharadox/es-lint-configuration-web-library": "^0.1.4",
     "@sharadox/library-build-web-library": "^0.3.1",
     "@sharadox/prettier-configuration-web-library": "^0.1.3",
