@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-brand-web-library`, newest first.
 
+## 0.7.2
+
+Documentation from one source: documentation.json, llms.txt and the README are written from the JSDoc and the guide (source/guide/index.md, the README's prose) by library-build-web-library's documentation-generate; lint fails when they are out of date. documentation.json ships in the package; the homepage is the library's section of sharadox.com/documentation.
+
 ## 0.7.1
 
 Release: Sharadox Calendar and Sharadox Credentials
